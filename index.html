@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreelanceFlow Pro — Freelancer Dashboard</title>
+  <meta name="description" content="FreelanceFlow Pro: Manage projects, clients, invoices, time tracking, and earnings in one beautiful dashboard.">
+  <meta name="keywords" content="freelancer, dashboard, project management, invoicing, time tracking, earnings">
+  <meta name="author" content="FreelanceFlow">
+  <meta name="theme-color" content="#6366f1">
+  <meta property="og:title" content="FreelanceFlow Pro — Freelancer Dashboard">
+  <meta property="og:description" content="Manage projects, clients, invoices, time tracking, and earnings in one beautiful dashboard.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    /* ========================================
+       CSS CUSTOM PROPERTIES & THEME
+       ======================================== */
+    :root {
+      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.4);
+      --yellow: #f59e0b;
+      --yellow-glow: rgba(245, 158, 11, 0.4);
+      --red: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.4);
+      --violet: #6366f1;
+      --violet-dark: #4f46e5;
+      --violet-light: #818cf8;
+      --violet-glow: rgba(99, 102, 241, 0.5);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #09090b;
+      --bg-secondary: #0f0f12;
+      --bg-panel: rgba(24, 24, 27, 0.85);
+      --bg-panel-solid: #18181b;
+      --bg-panel-hover: #27272a;
+      --bg-panel-active: rgba(99, 102, 241, 0.08);
+      --text: #f8fafc;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+      --border: rgba(39, 39, 42, 0.8);
+      --border-focus: #3f3f46;
+      --primary: #6366f1;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
+      --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.15);
+      --glass: rgba(24, 24, 27, 0.6);
+      --glass-border: rgba(63, 63, 70, 0.4);
+      --gradient-primary: linear-gradient(135deg, #6366f1, #a78bfa);
+      --gradient-card: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(167, 139, 250, 0.02));
+      --gradient-glow: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+      --scrollbar-track: transparent;
+      --scrollbar-thumb: #3f3f46;
+      --scrollbar-hover: #52525b;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f4f4f5;
+      --bg-secondary: #fafafa;
+      --bg-panel: rgba(255, 255, 255, 0.85);
+      --bg-panel-solid: #ffffff;
+      --bg-panel-hover: #f4f4f5;
+      --bg-panel-active: rgba(79, 70, 229, 0.06);
+      --text: #09090b;
+      --text-secondary: #3f3f46;
+      --text-muted: #52525b;
+      --border: rgba(228, 228, 231, 0.8);
+      --border-focus: #d4d4d8;
+      --primary: #4f46e5;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.08);
+      --shadow-glow: 0 0 30px rgba(79, 70, 229, 0.08);
+      --glass: rgba(255, 255, 255, 0.6);
+      --glass-border: rgba(228, 228, 231, 0.6);
+      --gradient-primary: linear-gradient(135deg, #4f46e5, #7c3aed);
+      --gradient-card: linear-gradient(135deg, rgba(79, 70, 229, 0.04), rgba(124, 58, 237, 0.02));
+      --gradient-glow: radial-gradient(ellipse at 50% 0%, rgba(79, 70, 229, 0.06) 0%, transparent 70%);
+      --scrollbar-track: transparent;
+      --scrollbar-thumb: #d4d4d8;
+      --scrollbar-hover: #a1a1aa;
+    }
+
+    /* ========================================
+       RESET & BASE
+       ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ========================================
+       SKIP LINK (accessibility)
+       ======================================== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .sr-only:focus {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: auto;
+      height: auto;
+      padding: 0.5rem 1rem;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      background: var(--primary);
+      color: #fff;
+      z-index: 10000;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    }
+
+    /* ========================================
+       PRINT STYLES
+       ======================================== */
+    #print-view { display: none; }
+    /* ========================================
+       STAGGERED CARD ENTRANCE
+       ======================================== */
+    .panel.card-hover { animation: staggerIn 0.4s ease forwards; opacity: 0; transform: translateY(12px); }
+    .panel.card-hover:nth-child(1) { animation-delay: 0.05s; }
+    .panel.card-hover:nth-child(2) { animation-delay: 0.1s; }
+    .panel.card-hover:nth-child(3) { animation-delay: 0.15s; }
+    .panel.card-hover:nth-child(4) { animation-delay: 0.2s; }
+    .stat-card { animation: staggerIn 0.4s ease forwards; opacity: 0; }
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.1s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+    /* ========================================
+       ANIMATED TABLE ROWS
+       ======================================== */
+    tr { animation: fadeIn 0.3s ease forwards; }
+
+    /* ========================================
+       ENHANCED GLOW EFFECTS (dark mode)
+       ======================================== */
+    [data-theme="dark"] .stat-card:hover { box-shadow: 0 8px 32px rgba(99, 102, 241, 0.12), 0 0 0 1px rgba(99, 102, 241, 0.15); }
+    [data-theme="dark"] .kanban-card:hover { box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12); }
+    [data-theme="dark"] .glow-card:hover { box-shadow: var(--shadow-glow); }
+
+    /* ========================================
+       PROGRESS BAR ANIMATION
+       ======================================== */
+    @keyframes progressGrow { from { width: 0; } }
+    [style*="width:"][style*="%"] { animation: progressGrow 0.8s ease forwards; }
+
+    /* ========================================
+       ENHANCED MODAL ANIMATION
+       ======================================== */
+    .modal-overlay { transition: opacity 0.3s ease, backdrop-filter 0.3s ease; }
+    .modal-overlay.open { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    /* ========================================
+       FLOATING FAB ANIMATION
+       ======================================== */
+    .fab { animation: fabBounce 2s ease-in-out infinite; }
+    @keyframes fabBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .fab:hover { animation: none; transform: scale(1.08) rotate(90deg); }
+
+    @media print {
+      body > * { display: none !important; }
+      #print-view, #print-view * { display: block !important; }
+      #print-view { padding: 2rem; background: white; color: black; min-height: 100vh; }
+      .print-header { display: flex; justify-content: space-between; margin-bottom: 3rem; border-bottom: 2px solid #eee; padding-bottom: 1rem; }
+      .print-header h1 { color: var(--primary); font-size: 2rem; }
+      .print-client { margin-bottom: 3rem; }
+      .print-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+      .print-table th, .print-table td { border-bottom: 1px solid #ddd; padding: 1rem; text-align: left; }
+      .print-table th { background: #f9f9f9; font-weight: 600; }
+      .print-total { text-align: right; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; border-top: 2px solid #eee; padding-top: 1rem; }
+    }
+
+    /* ========================================
+       SCROLLBAR
+       ======================================== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+    /* ========================================
+       ANIMATIONS
+       ======================================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(99, 102, 241, 0.2); }
+    }
+    @keyframes toastSlide {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes barGrow {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes staggerIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      opacity: 0;
+    }
+    .stagger-1 { animation-delay: 0.05s; }
+    .stagger-2 { animation-delay: 0.1s; }
+    .stagger-3 { animation-delay: 0.15s; }
+    .stagger-4 { animation-delay: 0.2s; }
+    .stagger-5 { animation-delay: 0.25s; }
+    .stagger-6 { animation-delay: 0.3s; }
+
+    /* ========================================
+       SIDEBAR
+       ======================================== */
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--bg-panel-solid);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 0;
+      z-index: 30;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: var(--gradient-glow);
+      pointer-events: none;
+    }
+
+    .sidebar-logo {
+      padding: 0 1.5rem 2rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .sidebar-logo a {
+      color: transparent;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition-fast);
+      border-left: 3px solid transparent;
+      position: relative;
+    }
+    .nav-item:hover {
+      color: var(--text);
+      background: var(--bg-panel-hover);
+    }
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--bg-panel-active);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 60%;
+      background: var(--gradient-primary);
+      border-radius: 0 4px 4px 0;
+    }
+    .nav-item svg { width: 18px; height: 18px; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    /* ========================================
+       MOBILE OVERLAY
+       ======================================== */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .sidebar-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ========================================
+       HAMBURGER MENU
+       ======================================== */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 0.4rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition-fast);
+    }
+    .hamburger:hover {
+      background: var(--bg-panel-hover);
+    }
+    .hamburger svg { width: 22px; height: 22px; }
+
+    /* ========================================
+       LANGUAGE TOGGLE
+       ======================================== */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      transition: var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px var(--violet-glow);
+    }
+    .lang-btn:hover:not(.active) {
+      color: var(--text);
+    }
+
+    /* ========================================
+       MAIN WRAPPER & TOPBAR
+       ======================================== */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 5;
+      position: relative;
+      gap: 1rem;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 1rem; }
+
+    .search-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      min-width: 200px;
+    }
+    .search-hint:hover {
+      border-color: var(--border-focus);
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions { display: flex; gap: 0.75rem; align-items: center; }
+
+    /* ========================================
+       BUTTONS
+       ======================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-ui);
+      transition: var(--transition-fast);
+      text-decoration: none;
+      outline: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn svg { width: 16px; height: 16px; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 10px var(--violet-glow);
+    }
+    .btn-primary:hover {
+      background: var(--violet-dark);
+      box-shadow: 0 4px 16px var(--violet-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-panel-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-panel-hover);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-panel-hover);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-icon {
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:hover {
+      background: var(--bg-panel-hover);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-icon svg { width: 16px; height: 16px; }
+
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+
+    /* Export buttons row */
+    .export-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .export-btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-export-csv,
+    .btn-export-json {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: var(--font-ui);
+      transition: var(--transition-fast);
+    }
+    .btn-export-csv {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--green);
+    }
+    .btn-export-csv:hover {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--green);
+    }
+    .btn-export-json {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+    }
+    .btn-export-json:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--primary);
+    }
+    .btn-export-json svg,
+    .btn-export-csv svg { width: 12px; height: 12px; }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px var(--violet-glow);
+      cursor: pointer;
+      z-index: 100;
+      transition: var(--transition);
+      border: none;
+    }
+    .fab:hover {
+      transform: scale(1.08) rotate(90deg);
+      box-shadow: 0 12px 32px var(--violet-glow);
+    }
+    .fab svg { width: 22px; height: 22px; }
+
+    /* ========================================
+       CONTENT AREA
+       ======================================== */
+    .content {
+      padding: 1.75rem 2rem;
+      flex: 1;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .page {
+      display: none;
+      animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .page.active { display: block; }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .page-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .header-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+
+    /* ========================================
+       CARDS & PANELS
+       ======================================== */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .glow-card {
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .glow-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-glow);
+      pointer-events: none;
+      z-index: 0;
+    }
+    [data-theme="dark"] .glow-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-hover {
+      transition: var(--transition);
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    /* ========================================
+       STATS GRID
+       ======================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 120px;
+      height: 120px;
+      background: var(--gradient-primary);
+      opacity: 0.04;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .stat-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+    }
+    .stat-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .trend {
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .trend svg { width: 14px; height: 14px; }
+    .trend.up { color: var(--green); }
+    .trend.down { color: var(--red); }
+
+    /* ========================================
+       DASHBOARD GRID
+       ======================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ========================================
+       FORMS
+       ======================================== */
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1rem;
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+    .form-textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ========================================
+       TABLES
+       ======================================== */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-panel);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td {
+      padding: 0.85rem 1.5rem;
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      transition: var(--transition-fast);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-panel-hover); }
+    .table-actions { display: flex; gap: 0.35rem; }
+
+    /* ========================================
+       BADGES
+       ======================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .badge-yellow { background: rgba(245, 158, 11, 0.15); color: var(--yellow); }
+    .badge-violet { background: rgba(99, 102, 241, 0.15); color: var(--primary); }
+    .badge-red { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .badge-gray { background: rgba(161, 161, 170, 0.15); color: var(--text-muted); }
+
+    /* ========================================
+       KANBAN BOARD
+       ======================================== */
+    .kanban-board {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      min-height: 60vh;
+    }
+    .kanban-col {
+      min-width: 290px;
+      flex: 1;
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .kanban-col.drag-over {
+      background: rgba(99, 102, 241, 0.04);
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+    }
+    .kanban-header {
+      padding: 1rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kanban-count {
+      background: var(--bg-panel-solid);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kanban-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow-y: auto;
+    }
+    .kanban-card {
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      cursor: grab;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      user-select: none;
+      transition: var(--transition-fast);
+    }
+    .kanban-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+    .kanban-card:active { cursor: grabbing; transform: scale(0.98); }
+    .kanban-card.dragging { opacity: 0.4; }
+    .kanban-card-title { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .kanban-card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+    }
+
+    /* ========================================
+       EMPTY STATES
+       ======================================== */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+    .empty-state svg {
+      width: 72px;
+      height: 72px;
+      color: var(--primary);
+      opacity: 0.35;
+      margin-bottom: 1.5rem;
+    }
+    .empty-state h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .empty-state p {
+      margin-bottom: 1.5rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ========================================
+       MODALS
+       ======================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition-fast);
+    }
+    .modal-close:hover { background: var(--bg); color: var(--text); }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+
+    /* ========================================
+       TOAST
+       ======================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 5rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .toast {
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      color: var(--text);
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      animation: toastSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      backdrop-filter: blur(12px);
+    }
+    .toast svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ========================================
+       CHART
+       ======================================== */
+    .chart-container { width: 100%; height: 260px; position: relative; }
+    .chart-bar { animation: barGrow 1s ease forwards; transform-origin: bottom; }
+
+    /* ========================================
+       POMODORO TIMER
+       ======================================== */
+    .timer-modes {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg);
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .timer-mode {
+      flex: 1;
+      text-align: center;
+      padding: 0.55rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition-fast);
+      color: var(--text-muted);
+    }
+    .timer-mode.active {
+      background: var(--bg-panel-solid);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      color: var(--primary);
+    }
+
+    .pomodoro-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .pomodoro-circle { position: relative; width: 200px; height: 200px; }
+    .pomodoro-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+    .pomodoro-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+    .pomodoro-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s linear;
+      stroke-dasharray: 283;
+      stroke-dashoffset: 0;
+      filter: drop-shadow(0 0 6px var(--violet-glow));
+    }
+    .pomodoro-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .pomodoro-time {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.05em;
+    }
+    .pomodoro-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.2rem;
+      font-weight: 600;
+    }
+
+    /* ========================================
+       QUICK ADD MENU
+       ======================================== */
+    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .qa-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .qa-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+      color: var(--primary);
+    }
+    .qa-card svg { width: 28px; height: 28px; }
+    .qa-card strong { font-size: 0.875rem; }
+
+    /* ========================================
+       RESPONSIVE: TABLET (1024px)
+       ======================================== */
+    @media (max-width: 1280px) {
+      .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-hint {
+        min-width: 160px;
+      }
+    }
+
+    /* ========================================
+       RESPONSIVE: MOBILE (768px)
+       ======================================== */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        bottom: 0;
+        z-index: 30;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 270px;
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open { left: 0; }
+
+      .content { padding: 1.25rem 1rem; }
+      .topbar { padding: 0.75rem 1rem; }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .header-actions .form-input {
+        width: 100% !important;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-card { padding: 1.25rem; }
+      .stat-val { font-size: 1.6rem; }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .modal {
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        max-width: 100%;
+      }
+
+      .toast-container {
+        right: 1rem;
+        left: 1rem;
+        bottom: 1rem;
+      }
+      .toast { font-size: 0.8rem; }
+
+      .fab {
+        bottom: 1.25rem;
+        right: 1.25rem;
+        width: 48px;
+        height: 48px;
+      }
+
+      .kanban-col { min-width: 260px; }
+
+      .search-hint {
+        display: none;
+      }
+
+      .topbar-actions .lang-toggle {
+        display: none;
+      }
+    }
+
+    /* ========================================
+       RESPONSIVE: SMALL MOBILE (480px)
+       ======================================== */
+    @media (max-width: 480px) {
+      .page-title { font-size: 1.3rem; }
+      .header-actions { flex-direction: column; align-items: stretch; }
+      .header-actions .btn { width: 100%; }
+      .qa-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SKIP LINK (accessibility) -->
+<a href="#main-content" class="sr-only" id="skipLink">Skip to content</a>
+
+<!-- PRINT VIEW -->
+<div id="print-view"></div>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <a href="../index.html" title="Back to Hub"> FreelanceFlow</a>
+  </div>
+  <nav style="flex:1">
+    <div class="nav-item active" onclick="showPage('dashboard', this)" role="button" tabindex="0" aria-label="Dashboard"><i data-feather="grid"></i> <span data-i18n="nav.dashboard">Dashboard</span></div>
+    <div class="nav-item" onclick="showPage('projects', this)" role="button" tabindex="0" aria-label="Projects"><i data-feather="folder"></i> <span data-i18n="nav.projects">Projects</span></div>
+    <div class="nav-item" onclick="showPage('clients', this)" role="button" tabindex="0" aria-label="Clients"><i data-feather="users"></i> <span data-i18n="nav.clients">Clients</span></div>
+    <div class="nav-item" onclick="showPage('invoices', this)" role="button" tabindex="0" aria-label="Invoices"><i data-feather="file-text"></i> <span data-i18n="nav.invoices">Invoices</span></div>
+    <div class="nav-item" onclick="showPage('timer', this)" role="button" tabindex="0" aria-label="Time Tracking"><i data-feather="clock"></i> <span data-i18n="nav.timer">Time Tracking</span></div>
+    <div class="nav-item" onclick="showPage('settings', this)" role="button" tabindex="0" aria-label="Settings"><i data-feather="settings"></i> <span data-i18n="nav.settings">Settings</span></div>
+  </nav>
+  <div class="sidebar-footer">
+    <p>FreelanceFlow Pro v2.0</p>
+    <p style="margin-top:0.4rem; display:flex; align-items:center; gap:0.3rem"><i data-feather="database" style="width:12px;height:12px"></i> LocalStorage</p>
+  </div>
+</aside>
+
+<!-- MAIN APP -->
+<div class="main-wrapper">
+  
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Toggle menu">
+        <i data-feather="menu"></i>
+      </button>
+      <div class="search-hint" onclick="openModal('quickAdd')">
+        <i data-feather="search" style="width:14px;height:14px"></i>
+        <span data-i18n="topbar.quickAction">Quick Action</span>
+        <kbd style="background:var(--border);padding:0.1rem 0.4rem;border-radius:4px;font-size:0.7rem;font-family:var(--font-mono)">Ctrl+K</kbd>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langEn" onclick="setLang('en')" aria-label="English">EN</button>
+        <button class="lang-btn" id="langDe" onclick="setLang('de')" aria-label="Deutsch">DE</button>
+      </div>
+      <button class="btn-icon" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme" id="themeToggle"><i data-feather="moon" id="themeIcon"></i></button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('quickAdd')"><i data-feather="plus"></i> <span data-i18n="topbar.new">New</span></button>
+    </div>
+  </header>
+
+  <main class="content" id="main-content">
+    
+    <!-- DATA PRIVACY INFO BANNER -->
+    <div id="dataPrivacyBanner" style="
+      background: linear-gradient(135deg, #0a0a0a 0%, #111118 100%);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 1.1rem 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.06), inset 0 1px 0 rgba(0, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.5s ease 0.05s both;
+    ">
+      <div style="
+        position: absolute; top: 0; left: 0; right: 0; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.4), transparent);
+      "></div>
+      <div style="flex-shrink: 0; font-size: 1.6rem; line-height: 1; margin-top: 0.1rem;">💾</div>
+      <div style="flex: 1;">
+        <strong style="color: #00e5ff; font-size: 0.88rem; font-weight: 700; letter-spacing: -0.01em;" data-i18n="banner.title">100% Lokal &amp; Sicher</strong>
+        <p style="color: #b0b8c4; font-size: 0.82rem; line-height: 1.55; margin: 0.3rem 0 0;" data-i18n="banner.text">Deine Daten werden ausschließlich auf diesem Gerät gespeichert. Kein Server, keine Cloud. WICHTIG: Sichere deine Daten regelmäßig über den CSV/JSON-Export in den Einstellungen, um Datenverlust beim Löschen des Browser-Caches zu vermeiden!</p>
+      </div>
+      <button onclick="this.parentElement.style.display='none'" style="
+        flex-shrink: 0; background: none; border: 1px solid rgba(255,255,255,0.08);
+        color: #6b7280; cursor: pointer; border-radius: 8px; padding: 0.3rem 0.5rem;
+        font-size: 0.75rem; transition: all 0.2s; line-height: 1;
+      " onmouseover="this.style.color='#fff';this.style.borderColor='rgba(0,255,255,0.3)'" onmouseout="this.style.color='#6b7280';this.style.borderColor='rgba(255,255,255,0.08)'" aria-label="Dismiss banner">✕</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="dashboard.title">Dashboard</h1>
+      </div>
+      
+      <div class="stats-grid" id="dashStats"></div>
+
+      <div class="dashboard-grid">
+        <div class="panel glow-card card-hover" style="padding: 1.5rem;">
+          <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-size: 1rem; font-weight: 700;" data-i18n="dashboard.revenue">Revenue (Last 6 Months)</h3>
+          </div>
+          <div class="chart-container" id="revenueChart"></div>
+        </div>
+        
+        <div class="panel card-hover" style="padding: 1.5rem; display: flex; flex-direction: column;">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem;" data-i18n="dashboard.activeProjects">Active Projects</h3>
+          <div id="dashProjectsList" style="flex: 1; display: flex; flex-direction: column; gap: 0.75rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="page" id="page-projects">
+      <div class="page-header">
+        <div style="display:flex; align-items:center; gap: 1.5rem; flex-wrap: wrap;">
+          <h1 class="page-title" data-i18n="projects.title">Projects</h1>
+          <div style="display:flex; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;">
+            <button class="btn-icon" id="btnViewList" onclick="toggleProjectView('list')" aria-label="List view" style="border-radius:0; padding:0.5rem 0.8rem; border-right:1px solid var(--border)"><i data-feather="list"></i></button>
+            <button class="btn-icon" id="btnViewKanban" onclick="toggleProjectView('kanban')" aria-label="Kanban view" style="border-radius:0; padding:0.5rem 0.8rem;"><i data-feather="trello"></i></button>
+          </div>
+        </div>
+        <div class="header-actions">
+          <input type="text" id="projectSearch" class="form-input" data-i18n-placeholder="projects.search" placeholder="Search projects..." aria-label="Search projects" style="width: 250px" oninput="renderProjects()">
+          <button class="btn btn-primary" onclick="openModal('project')"><i data-feather="plus"></i> <span data-i18n="projects.new">New Project</span></button>
+        </div>
+      </div>
+
+      <div id="projectsListView" class="panel table-container">
+        <table>
+          <thead><tr><th data-i18n="projects.th.project">Project</th><th data-i18n="projects.th.client">Client</th><th data-i18n="projects.th.status">Status</th><th data-i18n="projects.th.budget">Budget</th><th data-i18n="projects.th.deadline">Deadline</th><th data-i18n="projects.th.actions">Actions</th></tr></thead>
+          <tbody id="projectsTable"></tbody>
+        </table>
+        <div class="empty-state" id="projectsEmpty" style="display:none">
+          <i data-feather="folder" style="width:64px;height:64px;color:var(--primary);opacity:0.5;margin-bottom:1rem"></i>
+          <h3 data-i18n="projects.empty.title">No Projects Found</h3>
+          <p data-i18n="projects.empty.desc">Create your first project or adjust your search.</p>
+          <button class="btn btn-primary" onclick="openModal('project')" data-i18n="projects.empty.cta">Create Project</button>
+        </div>
+      </div>
+
+      <div id="projectsKanbanView" class="kanban-board" style="display:none;"></div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div class="page" id="page-clients">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="clients.title">Clients</h1>
+        <div class="header-actions">
+          <input type="text" id="clientSearch" class="form-input" data-i18n-placeholder="clients.search" placeholder="Search clients..." aria-label="Search clients" style="width: 250px" oninput="renderClients()">
+          <button class="btn btn-primary" onclick="openModal('client')"><i data-feather="plus"></i> <span data-i18n="clients.new">New Client</span></button>
+        </div>
+      </div>
+
+      <div class="panel table-container">
+        <table>
+          <thead><tr><th data-i18n="clients.th.name">Name / Company</th><th data-i18n="clients.th.contact">Contact</th><th data-i18n="clients.th.projects">Projects</th><th data-i18n="clients.th.revenue">Revenue</th><th data-i18n="clients.th.portal">Client Portal</th><th data-i18n="clients.th.actions">Actions</th></tr></thead>
+          <tbody id="clientsTable"></tbody>
+        </table>
+        <div class="empty-state" id="clientsEmpty" style="display:none">
+          <i data-feather="users" style="width:64px;height:64px;color:var(--primary);opacity:0.5;margin-bottom:1rem"></i>
+          <h3 data-i18n="clients.empty.title">No Clients Yet</h3>
+          <p data-i18n="clients.empty.desc">Add your first client to start assigning projects and invoices.</p>
+          <button class="btn btn-primary" onclick="openModal('client')" data-i18n="clients.empty.cta">Add Client</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVOICES -->
+    <div class="page" id="page-invoices">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="invoices.title">Invoices</h1>
+        <div class="header-actions">
+          <input type="text" id="invoiceSearch" class="form-input" data-i18n-placeholder="invoices.search" placeholder="Search..." aria-label="Search invoices" style="width: 250px" oninput="renderInvoices()">
+          <button class="btn btn-primary" onclick="openModal('invoice')"><i data-feather="plus"></i> <span data-i18n="invoices.new">New Invoice</span></button>
+        </div>
+      </div>
+
+      <div class="panel table-container">
+        <table>
+          <thead><tr><th data-i18n="invoices.th.num">No.</th><th data-i18n="invoices.th.client">Client</th><th data-i18n="invoices.th.date">Date / Due</th><th data-i18n="invoices.th.amount">Amount</th><th data-i18n="invoices.th.status">Status</th><th data-i18n="invoices.th.actions">Actions</th></tr></thead>
+          <tbody id="invoicesTable"></tbody>
+        </table>
+        <div class="empty-state" id="invoicesEmpty" style="display:none">
+          <i data-feather="file-text" style="width:64px;height:64px;color:var(--primary);opacity:0.5;margin-bottom:1rem"></i>
+          <h3 data-i18n="invoices.empty.title">No Invoices</h3>
+          <p data-i18n="invoices.empty.desc">Create your first invoice and keep track of your finances.</p>
+          <button class="btn btn-primary" onclick="openModal('invoice')" data-i18n="invoices.empty.cta">Create Invoice</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIME TRACKING -->
+    <div class="page" id="page-timer">
+      <div class="page-header"><h1 class="page-title" data-i18n="timer.title">Time Tracking</h1></div>
+      
+      <div class="dashboard-grid">
+        <!-- Timer Control -->
+        <div class="panel glow-card card-hover" style="padding: 2rem;">
+          <div class="timer-modes">
+            <div class="timer-mode active" id="modeManual" onclick="setTimerMode('manual')" data-i18n="timer.modeManual">Manual</div>
+            <div class="timer-mode" id="modePomodoro" onclick="setTimerMode('pomodoro')" data-i18n="timer.modePomodoro">Pomodoro (25/5)</div>
+          </div>
+          
+          <div class="pomodoro-wrapper">
+            <div class="pomodoro-circle">
+              <svg class="pomodoro-svg" viewBox="0 0 100 100">
+                <circle class="pomodoro-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="pomodoro-progress" id="timerProgress" cx="50" cy="50" r="45"></circle>
+              </svg>
+              <div class="pomodoro-text">
+                <div class="pomodoro-time" id="timerDisplay">00:00</div>
+                <div class="pomodoro-status" id="timerStatusLabel" data-i18n="timer.ready">Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="timer.assignProject">Assign Project</label>
+            <select class="form-select" id="timerProject"><option value="">-- No Project --</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="timer.whatDoing">What are you working on?</label>
+            <input type="text" class="form-input" id="timerNote" data-i18n-placeholder="timer.describeTask" placeholder="Describe your task...">
+          </div>
+          
+          <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:2rem;">
+            <button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()" style="flex:1"><i data-feather="play"></i> <span data-i18n="timer.start">Start</span></button>
+            <button class="btn btn-secondary" onclick="resetTimer()"><i data-feather="square"></i> <span data-i18n="timer.reset">Reset</span></button>
+            <button class="btn btn-primary" id="timerSaveBtn" onclick="saveTimeEntry()" style="display:none; flex:1"><i data-feather="save"></i> <span data-i18n="timer.save">Save</span></button>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="panel card-hover" style="display:flex; flex-direction:column; max-height:600px;">
+          <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border);"><h3 style="font-weight:700; font-size:0.95rem;" data-i18n="timer.recentEntries">Recent Entries</h3></div>
+          <div style="flex:1; overflow-y:auto; padding: 1rem 1.5rem;" id="timeHistoryList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS / GOALS / CALCULATOR -->
+    <div class="page" id="page-settings">
+      <div class="page-header"><h1 class="page-title" data-i18n="settings.title">Settings & Tools</h1></div>
+
+      <div class="stats-grid">
+        <div class="panel card-hover" style="padding: 1.75rem;">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;">
+            <i data-feather="target" style="color:var(--primary)"></i> <h3 style="font-weight:700; font-size:1.05rem" data-i18n="settings.monthlyGoals">Monthly Goals</h3>
+          </div>
+          <div id="goalsContainer"></div>
+          <button class="btn btn-secondary" onclick="openModal('goal')" style="width:100%; margin-top:1rem"><i data-feather="plus"></i> <span data-i18n="settings.addGoal">Add Goal</span></button>
+        </div>
+
+        <div class="panel glow-card card-hover" style="padding: 1.75rem;">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;">
+            <i data-feather="pie-chart" style="color:var(--primary)"></i> <h3 style="font-weight:700; font-size:1.05rem" data-i18n="settings.earningsCalc">Earnings Calculator</h3>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" data-i18n="settings.hourlyRate">Hourly Rate</label><input type="number" class="form-input" id="calcRate" value="85" oninput="calcEarnings()"></div>
+            <div class="form-group"><label class="form-label" data-i18n="settings.hoursWeek">Hours/Week</label><input type="number" class="form-input" id="calcHours" value="30" oninput="calcEarnings()"></div>
+          </div>
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem; margin-top:1rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem;">
+              <span style="color:var(--text-muted)" data-i18n="settings.monthForecast">Monthly Forecast:</span>
+              <strong id="calcMonth" style="font-size:1.05rem; color:var(--primary); font-family:var(--font-mono)">$ 11,041</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--text-muted)" data-i18n="settings.yearForecast">Yearly Forecast:</span>
+              <strong id="calcYear" style="font-size:1.05rem; color:var(--green); font-family:var(--font-mono)">$ 132,600</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel card-hover" style="padding: 1.75rem;">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;">
+            <i data-feather="download" style="color:var(--primary)"></i> <h3 style="font-weight:700; font-size:1.05rem" data-i18n="settings.dataExport">Data Export</h3>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.5;" data-i18n="settings.exportDesc">Export your data for backup or accounting purposes.</p>
+          
+          <div style="display:flex; flex-direction:column; gap:0.6rem;">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                <i data-feather="folder" style="width:14px;height:14px;color:var(--primary)"></i>
+                <span style="font-weight:600; font-size:0.85rem;" data-i18n="settings.exportProjects">Projects</span>
+              </div>
+              <div class="export-btn-group">
+                <button class="btn-export-csv" onclick="exportCSV('projects')"><i data-feather="file-text"></i> CSV</button>
+                <button class="btn-export-json" onclick="exportJSON('projects')"><i data-feather="code"></i> JSON</button>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                <i data-feather="users" style="width:14px;height:14px;color:var(--primary)"></i>
+                <span style="font-weight:600; font-size:0.85rem;" data-i18n="settings.exportClients">Clients</span>
+              </div>
+              <div class="export-btn-group">
+                <button class="btn-export-csv" onclick="exportCSV('clients')"><i data-feather="file-text"></i> CSV</button>
+                <button class="btn-export-json" onclick="exportJSON('clients')"><i data-feather="code"></i> JSON</button>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                <i data-feather="file-text" style="width:14px;height:14px;color:var(--primary)"></i>
+                <span style="font-weight:600; font-size:0.85rem;" data-i18n="settings.exportInvoices">Invoices</span>
+              </div>
+              <div class="export-btn-group">
+                <button class="btn-export-csv" onclick="exportCSV('invoices')"><i data-feather="file-text"></i> CSV</button>
+                <button class="btn-export-json" onclick="exportJSON('invoices')"><i data-feather="code"></i> JSON</button>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                <i data-feather="clock" style="width:14px;height:14px;color:var(--primary)"></i>
+                <span style="font-weight:600; font-size:0.85rem;" data-i18n="settings.exportTime">Time Entries</span>
+              </div>
+              <div class="export-btn-group">
+                <button class="btn-export-csv" onclick="exportCSV('timeEntries')"><i data-feather="file-text"></i> CSV</button>
+                <button class="btn-export-json" onclick="exportJSON('timeEntries')"><i data-feather="code"></i> JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FAB -->
+<button class="fab" onclick="openModal('quickAdd')" title="Quick Action (Ctrl+K)" aria-label="Quick Action"><i data-feather="plus"></i></button>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MODALS -->
+
+<!-- Quick Add Modal -->
+<div class="modal-overlay" id="modal-quickAdd" role="dialog" aria-modal="true" aria-labelledby="qaModalTitle">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-header" style="margin-bottom:1.5rem;">
+      <div class="modal-title" id="qaModalTitle"><i data-feather="zap"></i> <span data-i18n="modal.quickAdd.title">What would you like to do?</span></div>
+      <button class="modal-close" onclick="closeModal('quickAdd')" aria-label="Close"><i data-feather="x"></i></button>
+    </div>
+    <div class="qa-grid">
+      <button class="qa-card" onclick="closeModal('quickAdd'); openModal('project')" aria-label="New Project"><i data-feather="folder"></i> <strong data-i18n="modal.quickAdd.newProject">New Project</strong></button>
+      <button class="qa-card" onclick="closeModal('quickAdd'); openModal('client')" aria-label="New Client"><i data-feather="users"></i> <strong data-i18n="modal.quickAdd.newClient">New Client</strong></button>
+      <button class="qa-card" onclick="closeModal('quickAdd'); openModal('invoice')" aria-label="New Invoice"><i data-feather="file-text"></i> <strong data-i18n="modal.quickAdd.newInvoice">New Invoice</strong></button>
+      <button class="qa-card" onclick="closeModal('quickAdd'); showPage('timer', document.querySelector('.nav-item:nth-child(5)'))" aria-label="Track Time"><i data-feather="clock"></i> <strong data-i18n="modal.quickAdd.trackTime">Track Time</strong></button>
+    </div>
+  </div>
+</div>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="modal-project" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="projectModalTitle"><i data-feather="folder-plus"></i> <span data-i18n="modal.project.new">New Project</span></div>
+      <button class="modal-close" onclick="closeModal('project')" aria-label="Close"><i data-feather="x"></i></button>
+    </div>
+    <input type="hidden" id="editProjectId">
+    <div class="form-group"><label class="form-label" data-i18n="modal.project.name">Project Name *</label><input type="text" class="form-input" id="pName" data-i18n-placeholder="modal.project.namePlaceholder" placeholder="e.g. Website Redesign" required></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.project.client">Client</label><select class="form-select" id="pClient"></select></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.project.status">Status</label><select class="form-select" id="pStatus"><option value="Planung">Planning (Backlog)</option><option value="Aktiv">Active (In Progress)</option><option value="Pause">Paused</option><option value="Fertig">Done</option><option value="Abgesagt">Cancelled</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.project.budget">Budget</label><input type="number" class="form-input" id="pBudget" placeholder="0" min="0"></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.project.deadline">Deadline</label><input type="date" class="form-input" id="pDeadline"></div>
+    </div>
+    <div class="form-group"><label class="form-label" data-i18n="modal.project.notes">Notes</label><textarea class="form-textarea" id="pNotes" data-i18n-placeholder="modal.project.notesPlaceholder" placeholder="Goals, links, etc..."></textarea></div>
+    <div class="form-actions">
+      <button class="btn btn-secondary" onclick="closeModal('project')" data-i18n="modal.cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProject()"><i data-feather="check"></i> <span data-i18n="modal.save">Save</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Client Modal -->
+<div class="modal-overlay" id="modal-client" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="clientModalTitle"><i data-feather="user-plus"></i> <span data-i18n="modal.client.new">New Client</span></div>
+      <button class="modal-close" onclick="closeModal('client')" aria-label="Close"><i data-feather="x"></i></button>
+    </div>
+    <input type="hidden" id="editClientId">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.client.name">Name *</label><input type="text" class="form-input" id="cName" data-i18n-placeholder="modal.client.namePlaceholder" placeholder="Contact person" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.client.company">Company</label><input type="text" class="form-input" id="cCompany" data-i18n-placeholder="modal.client.companyPlaceholder" placeholder="Company name"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.client.email">Email</label><input type="email" class="form-input" id="cEmail" data-i18n-placeholder="modal.client.emailPlaceholder" placeholder="mail@company.com"></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.client.phone">Phone</label><input type="text" class="form-input" id="cPhone" placeholder="+1 ..."></div>
+    </div>
+    <div class="form-group"><label class="form-label" data-i18n="modal.client.address">Billing Address</label><textarea class="form-textarea" id="cAddress" data-i18n-placeholder="modal.client.addressPlaceholder" placeholder="Street, City, State, ZIP" style="min-height:70px"></textarea></div>
+    <div class="form-actions">
+      <button class="btn btn-secondary" onclick="closeModal('client')" data-i18n="modal.cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="saveClient()"><i data-feather="check"></i> <span data-i18n="modal.save">Save</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Invoice Modal -->
+<div class="modal-overlay" id="modal-invoice" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="invoiceModalTitle"><i data-feather="file-plus"></i> <span data-i18n="modal.invoice.new">New Invoice</span></div>
+      <button class="modal-close" onclick="closeModal('invoice')" aria-label="Close"><i data-feather="x"></i></button>
+    </div>
+    <input type="hidden" id="editInvoiceId">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.invoice.num">Invoice No. *</label><input type="text" class="form-input" id="iNum" placeholder="INV-2026-001" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.invoice.client">Client *</label><select class="form-select" id="iClient"></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.invoice.amount">Net Amount *</label><input type="number" class="form-input" id="iAmount" placeholder="0.00" min="0" step="0.01" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.invoice.status">Status</label><select class="form-select" id="iStatus"><option value="Entwurf">Draft</option><option value="Versendet">Sent</option><option value="Bezahlt">Paid</option><option value="Überfällig">Overdue</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.invoice.date">Date</label><input type="date" class="form-input" id="iDate"></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.invoice.due">Due Date</label><input type="date" class="form-input" id="iDue"></div>
+    </div>
+    <div class="form-group"><label class="form-label" data-i18n="modal.invoice.desc">Description (Line Items)</label><textarea class="form-textarea" id="iDesc" data-i18n-placeholder="modal.invoice.descPlaceholder" placeholder="e.g. Website Development - 40h"></textarea></div>
+    <div class="form-actions">
+      <button class="btn btn-secondary" onclick="closeModal('invoice')" data-i18n="modal.cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="saveInvoice()"><i data-feather="check"></i> <span data-i18n="modal.save">Save</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Goal Modal -->
+<div class="modal-overlay" id="modal-goal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+  <div class="modal" style="max-width:450px;">
+    <div class="modal-header">
+      <div class="modal-title" id="goalModalTitle"><i data-feather="target"></i> <span data-i18n="modal.goal.new">New Goal</span></div>
+      <button class="modal-close" onclick="closeModal('goal')" aria-label="Close"><i data-feather="x"></i></button>
+    </div>
+    <div class="form-group"><label class="form-label" data-i18n="modal.goal.desc">Goal Description *</label><input type="text" class="form-input" id="gName" data-i18n-placeholder="modal.goal.descPlaceholder" placeholder="e.g. May Revenue" required></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" data-i18n="modal.goal.target">Target Value</label><input type="number" class="form-input" id="gTarget" placeholder="5000" min="0"></div>
+      <div class="form-group"><label class="form-label" data-i18n="modal.goal.current">Current Value</label><input type="number" class="form-input" id="gCurrent" placeholder="0" min="0"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-secondary" onclick="closeModal('goal')" data-i18n="modal.cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="saveGoal()"><i data-feather="check"></i> <span data-i18n="modal.save">Save</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// I18N / INTERNATIONALIZATION — dot-separated keys matching data-i18n attrs
+// ============================================================================
+const i18n = {
+  en: {
+    'nav.dashboard': 'Dashboard', 'nav.projects': 'Projects', 'nav.clients': 'Clients',
+    'nav.invoices': 'Invoices', 'nav.timer': 'Time Tracking', 'nav.settings': 'Settings',
+    'topbar.quickAction': 'Quick Action', 'topbar.new': 'New',
+    'dashboard.title': 'Dashboard', 'dashboard.revenue': 'Revenue (Last 6 Months)',
+    'dashboard.activeProjects': 'Active Projects',
+    'dashboard.monthRevenue': 'Monthly Revenue', 'dashboard.pending': 'Pending',
+    'dashboard.activeProjectsLabel': 'Active Projects', 'dashboard.inOpenInvoices': 'in open invoices',
+    'dashboard.ofTotal': 'of total', 'dashboard.deadline': 'Deadline',
+    'dashboard.open': 'Open', 'dashboard.noActiveProjects': 'No active projects',
+    'dashboard.vsPrevious': 'vs. previous month',
+    'projects.title': 'Projects', 'projects.search': 'Search projects...',
+    'projects.new': 'New Project', 'projects.th.project': 'Project',
+    'projects.th.client': 'Client', 'projects.th.status': 'Status',
+    'projects.th.budget': 'Budget', 'projects.th.deadline': 'Deadline',
+    'projects.th.actions': 'Actions', 'projects.empty.title': 'No Projects Found',
+    'projects.empty.desc': 'Create your first project or adjust your search.',
+    'projects.empty.cta': 'Create Project',
+    'clients.title': 'Clients', 'clients.search': 'Search clients...',
+    'clients.new': 'New Client', 'clients.th.name': 'Name / Company',
+    'clients.th.contact': 'Contact', 'clients.th.projects': 'Projects',
+    'clients.th.revenue': 'Revenue', 'clients.th.portal': 'Client Portal',
+    'clients.th.actions': 'Actions', 'clients.empty.title': 'No Clients Yet',
+    'clients.empty.desc': 'Add your first client to start assigning projects and invoices.',
+    'clients.empty.cta': 'Add Client', 'clients.generateLink': 'Generate Link',
+    'invoices.title': 'Invoices', 'invoices.search': 'Search invoices...',
+    'invoices.new': 'New Invoice', 'invoices.th.num': 'No.',
+    'invoices.th.client': 'Client', 'invoices.th.date': 'Date / Due',
+    'invoices.th.amount': 'Amount', 'invoices.th.status': 'Status',
+    'invoices.th.actions': 'Actions', 'invoices.empty.title': 'No Invoices',
+    'invoices.empty.desc': 'Create your first invoice and keep track of your finances.',
+    'invoices.empty.cta': 'Create Invoice', 'invoices.due': 'Due',
+    'invoices.markPaid': 'Mark as paid', 'invoices.printPdf': 'Print / PDF',
+    'timer.title': 'Time Tracking', 'timer.modeManual': 'Manual',
+    'timer.modePomodoro': 'Pomodoro (25/5)', 'timer.ready': 'Ready',
+    'timer.assignProject': 'Assign Project', 'timer.noProject': '-- No Project --',
+    'timer.whatDoing': 'What are you working on?', 'timer.describeTask': 'Describe your task...',
+    'timer.start': 'Start', 'timer.pause': 'Pause', 'timer.resume': 'Resume',
+    'timer.reset': 'Reset', 'timer.save': 'Save', 'timer.recentEntries': 'Recent Entries',
+    'timer.general': 'General', 'timer.noNote': 'No note',
+    'timer.noEntries': 'No time entries yet.', 'timer.manualTracking': 'Manual Tracking',
+    'timer.focusPhase': 'Focus Phase', 'timer.breakPhase': 'Break',
+    'timer.pomodoroDone': 'Pomodoro finished! Time for a break',
+    'timer.breakDone': 'Break over! Let\'s go.',
+    'settings.title': 'Settings & Tools', 'settings.monthlyGoals': 'Monthly Goals',
+    'settings.addGoal': 'Add Goal', 'settings.earningsCalc': 'Earnings Calculator',
+    'settings.hourlyRate': 'Hourly Rate', 'settings.hoursWeek': 'Hours/Week',
+    'settings.monthForecast': 'Monthly Forecast:', 'settings.yearForecast': 'Yearly Forecast:',
+    'settings.dataExport': 'Data Export',
+    'settings.exportDesc': 'Export your data for backup or accounting purposes.',
+    'settings.exportProjects': 'Projects', 'settings.exportClients': 'Clients',
+    'settings.exportInvoices': 'Invoices', 'settings.exportTime': 'Time Entries',
+    'settings.noGoals': 'No goals set.',
+    'modal.quickAdd.title': 'What would you like to do?',
+    'modal.quickAdd.newProject': 'New Project', 'modal.quickAdd.newClient': 'New Client',
+    'modal.quickAdd.newInvoice': 'New Invoice', 'modal.quickAdd.trackTime': 'Track Time',
+    'modal.project.new': 'New Project', 'modal.project.edit': 'Edit Project',
+    'modal.project.name': 'Project Name *', 'modal.project.namePlaceholder': 'e.g. Website Redesign',
+    'modal.project.client': 'Client', 'modal.project.status': 'Status',
+    'modal.project.budget': 'Budget', 'modal.project.deadline': 'Deadline',
+    'modal.project.notes': 'Notes', 'modal.project.notesPlaceholder': 'Goals, links, etc...',
+    'modal.client.new': 'New Client', 'modal.client.edit': 'Edit Client',
+    'modal.client.name': 'Name *', 'modal.client.namePlaceholder': 'Contact person',
+    'modal.client.company': 'Company', 'modal.client.companyPlaceholder': 'Company name',
+    'modal.client.email': 'Email', 'modal.client.emailPlaceholder': 'mail@company.com',
+    'modal.client.phone': 'Phone', 'modal.client.address': 'Billing Address',
+    'modal.client.addressPlaceholder': 'Street, City, State, ZIP',
+    'modal.invoice.new': 'New Invoice', 'modal.invoice.edit': 'Edit Invoice',
+    'modal.invoice.num': 'Invoice No. *', 'modal.invoice.client': 'Client *',
+    'modal.invoice.amount': 'Net Amount *', 'modal.invoice.status': 'Status',
+    'modal.invoice.date': 'Date', 'modal.invoice.due': 'Due Date',
+    'modal.invoice.desc': 'Description (Line Items)',
+    'modal.invoice.descPlaceholder': 'e.g. Website Development - 40h',
+    'modal.goal.new': 'New Goal', 'modal.goal.desc': 'Goal Description *',
+    'modal.goal.descPlaceholder': 'e.g. May Revenue', 'modal.goal.target': 'Target Value',
+    'modal.goal.current': 'Current Value',
+    'modal.cancel': 'Cancel', 'modal.save': 'Save',
+    'modal.selectPlease': '-- Please select --',
+    'toast.projectSaved': 'Project saved', 'toast.projectNameMissing': 'Project name is required!',
+    'toast.clientSaved': 'Client saved', 'toast.clientNameMissing': 'Name is required!',
+    'toast.invoiceSaved': 'Invoice saved', 'toast.invoiceFieldsMissing': 'Invoice number and amount are required!',
+    'toast.goalSaved': 'Goal saved', 'toast.goalFillRequired': 'Please fill in all fields!',
+    'toast.deleted': 'Deleted', 'toast.invoicePaid': 'Invoice marked as paid!',
+    'toast.timeSaved': 'Time saved', 'toast.exportSuccess': 'Export successful!',
+    'toast.noData': 'No data available', 'toast.portalLinkCopied': 'Portal link copied!',
+    'toast.timerRunning': 'Timer is already running!',
+    'toast.confirmDelete': 'Are you sure you want to delete?',
+    'print.invoice': 'INVOICE', 'print.invoiceTo': 'Invoice to:',
+    'print.description': 'Description', 'print.netAmount': 'Net Amount',
+    'print.inclVat': 'incl. 19% VAT:', 'print.totalAmount': 'Total Amount:',
+    'print.services': 'Services', 'print.yourName': 'Your Name',
+    'print.yourAddress': 'Your Street 1\n12345 City',
+    'kanban.backlog': 'Backlog', 'kanban.inProgress': 'In Progress',
+    'kanban.review': 'Review', 'kanban.done': 'Done',
+    'banner.title': '100% Local & Secure',
+    'banner.text': 'Your data is stored exclusively on this device. No server, no cloud. IMPORTANT: Back up your data regularly using the CSV/JSON export in Settings to avoid losing data when clearing your browser cache!',
+  },
+  de: {
+    'nav.dashboard': 'Dashboard', 'nav.projects': 'Projekte', 'nav.clients': 'Kunden',
+    'nav.invoices': 'Rechnungen', 'nav.timer': 'Zeiterfassung', 'nav.settings': 'Einstellungen',
+    'topbar.quickAction': 'Schnellaktion', 'topbar.new': 'Neu',
+    'dashboard.title': 'Dashboard', 'dashboard.revenue': 'Umsatz (Letzte 6 Monate)',
+    'dashboard.activeProjects': 'Aktuelle Projekte',
+    'dashboard.monthRevenue': 'Umsatz Monat', 'dashboard.pending': 'Ausstehend',
+    'dashboard.activeProjectsLabel': 'Aktive Projekte', 'dashboard.inOpenInvoices': 'in offenen Rechnungen',
+    'dashboard.ofTotal': 'von gesamt', 'dashboard.deadline': 'Deadline',
+    'dashboard.open': 'Offnen', 'dashboard.noActiveProjects': 'Keine aktiven Projekte',
+    'dashboard.vsPrevious': 'vs. Vormonat',
+    'projects.title': 'Projekte', 'projects.search': 'Projekte suchen...',
+    'projects.new': 'Neues Projekt', 'projects.th.project': 'Projekt',
+    'projects.th.client': 'Kunde', 'projects.th.status': 'Status',
+    'projects.th.budget': 'Budget', 'projects.th.deadline': 'Deadline',
+    'projects.th.actions': 'Aktionen', 'projects.empty.title': 'Keine Projekte gefunden',
+    'projects.empty.desc': 'Lege dein erstes Projekt an oder passe die Suche an.',
+    'projects.empty.cta': 'Projekt erstellen',
+    'clients.title': 'Kunden', 'clients.search': 'Kunden suchen...',
+    'clients.new': 'Neuer Kunde', 'clients.th.name': 'Name / Firma',
+    'clients.th.contact': 'Kontakt', 'clients.th.projects': 'Projekte',
+    'clients.th.revenue': 'Umsatz', 'clients.th.portal': 'Kundenportal',
+    'clients.th.actions': 'Aktionen', 'clients.empty.title': 'Keine Kunden vorhanden',
+    'clients.empty.desc': 'Füge deinen ersten Kunden hinzu, um Projekte und Rechnungen zuzuweisen.',
+    'clients.empty.cta': 'Kunde hinzufügen', 'clients.generateLink': 'Link generieren',
+    'invoices.title': 'Rechnungen', 'invoices.search': 'Rechnungen suchen...',
+    'invoices.new': 'Neue Rechnung', 'invoices.th.num': 'Nr.',
+    'invoices.th.client': 'Kunde', 'invoices.th.date': 'Datum / Fällig',
+    'invoices.th.amount': 'Betrag', 'invoices.th.status': 'Status',
+    'invoices.th.actions': 'Aktionen', 'invoices.empty.title': 'Keine Rechnungen',
+    'invoices.empty.desc': 'Schreibe deine erste Rechnung und behalte deine Finanzen im Blick.',
+    'invoices.empty.cta': 'Rechnung erstellen', 'invoices.due': 'Fällig',
+    'invoices.markPaid': 'Als bezahlt markieren', 'invoices.printPdf': 'Drucken / PDF',
+    'timer.title': 'Zeiterfassung', 'timer.modeManual': 'Manuell',
+    'timer.modePomodoro': 'Pomodoro (25/5)', 'timer.ready': 'Bereit',
+    'timer.assignProject': 'Projekt zuweisen', 'timer.noProject': '-- Kein Projekt --',
+    'timer.whatDoing': 'Was machst du gerade?', 'timer.describeTask': 'Aufgabe beschreiben...',
+    'timer.start': 'Start', 'timer.pause': 'Pause', 'timer.resume': 'Weiter',
+    'timer.reset': 'Reset', 'timer.save': 'Speichern', 'timer.recentEntries': 'Letzte Einträge',
+    'timer.general': 'Allgemein', 'timer.noNote': 'Keine Notiz',
+    'timer.noEntries': 'Noch keine Zeiten erfasst.', 'timer.manualTracking': 'Manuelle Erfassung',
+    'timer.focusPhase': 'Fokus Phase', 'timer.breakPhase': 'Pause',
+    'timer.pomodoroDone': 'Pomodoro beendet! Zeit für eine Pause',
+    'timer.breakDone': 'Pause beendet! Weiter geht\'s.',
+    'settings.title': 'Einstellungen & Tools', 'settings.monthlyGoals': 'Monatsziele',
+    'settings.addGoal': 'Ziel hinzufügen', 'settings.earningsCalc': 'Verdienstrechner',
+    'settings.hourlyRate': 'Stundensatz', 'settings.hoursWeek': 'Stunden/Woche',
+    'settings.monthForecast': 'Prognose Monat:', 'settings.yearForecast': 'Prognose Jahr:',
+    'settings.dataExport': 'Datenexport',
+    'settings.exportDesc': 'Exportiere deine Daten zur Sicherung oder für die Buchhaltung.',
+    'settings.exportProjects': 'Projekte exportieren', 'settings.exportClients': 'Kunden exportieren',
+    'settings.exportInvoices': 'Rechnungen exportieren', 'settings.exportTime': 'Zeiten exportieren',
+    'settings.noGoals': 'Keine Ziele gesetzt.',
+    'modal.quickAdd.title': 'Was möchtest du tun?',
+    'modal.quickAdd.newProject': 'Neues Projekt', 'modal.quickAdd.newClient': 'Neuer Kunde',
+    'modal.quickAdd.newInvoice': 'Neue Rechnung', 'modal.quickAdd.trackTime': 'Zeit erfassen',
+    'modal.project.new': 'Neues Projekt', 'modal.project.edit': 'Projekt bearbeiten',
+    'modal.project.name': 'Projektname *', 'modal.project.namePlaceholder': 'z.B. Website Redesign',
+    'modal.project.client': 'Kunde', 'modal.project.status': 'Status',
+    'modal.project.budget': 'Budget (€)', 'modal.project.deadline': 'Deadline',
+    'modal.project.notes': 'Notizen', 'modal.project.notesPlaceholder': 'Ziele, Links, etc...',
+    'modal.client.new': 'Neuer Kunde', 'modal.client.edit': 'Kunde bearbeiten',
+    'modal.client.name': 'Name *', 'modal.client.namePlaceholder': 'Ansprechpartner',
+    'modal.client.company': 'Firma', 'modal.client.companyPlaceholder': 'Firmenname',
+    'modal.client.email': 'Email', 'modal.client.emailPlaceholder': 'mail@firma.de',
+    'modal.client.phone': 'Telefon', 'modal.client.address': 'Rechnungsadresse',
+    'modal.client.addressPlaceholder': 'Straße, PLZ, Ort',
+    'modal.invoice.new': 'Neue Rechnung', 'modal.invoice.edit': 'Rechnung bearbeiten',
+    'modal.invoice.num': 'Rechnungsnummer *', 'modal.invoice.client': 'Kunde *',
+    'modal.invoice.amount': 'Betrag Netto (€) *', 'modal.invoice.status': 'Status',
+    'modal.invoice.date': 'Datum', 'modal.invoice.due': 'Fällig am',
+    'modal.invoice.desc': 'Beschreibung (Positionen)',
+    'modal.invoice.descPlaceholder': 'z.B. Website Entwicklung - 40h',
+    'modal.goal.new': 'Neues Ziel', 'modal.goal.desc': 'Zielbeschreibung *',
+    'modal.goal.descPlaceholder': 'z.B. Umsatz Mai', 'modal.goal.target': 'Zielwert (€ / h)',
+    'modal.goal.current': 'Aktueller Stand',
+    'modal.cancel': 'Abbrechen', 'modal.save': 'Speichern',
+    'modal.selectPlease': '-- Bitte wählen --',
+    'toast.projectSaved': 'Projekt gespeichert', 'toast.projectNameMissing': 'Projektname fehlt!',
+    'toast.clientSaved': 'Kunde gespeichert', 'toast.clientNameMissing': 'Name fehlt!',
+    'toast.invoiceSaved': 'Rechnung gespeichert', 'toast.invoiceFieldsMissing': 'Nummer und Betrag fehlen!',
+    'toast.goalSaved': 'Ziel gespeichert', 'toast.goalFillRequired': 'Bitte ausfüllen!',
+    'toast.deleted': 'Gelöscht', 'toast.invoicePaid': 'Rechnung bezahlt!',
+    'toast.timeSaved': 'Zeit gespeichert', 'toast.exportSuccess': 'Export erfolgreich!',
+    'toast.noData': 'Keine Daten vorhanden', 'toast.portalLinkCopied': 'Portal-Link kopiert!',
+    'toast.timerRunning': 'Timer läuft bereits!',
+    'toast.confirmDelete': 'Wirklich löschen?',
+    'print.invoice': 'RECHNUNG', 'print.invoiceTo': 'Rechnung an:',
+    'print.description': 'Beschreibung', 'print.netAmount': 'Netto Betrag',
+    'print.inclVat': 'zzgl. 19% USt:', 'print.totalAmount': 'Gesamtbetrag:',
+    'print.services': 'Dienstleistungen', 'print.yourName': 'Dein Name',
+    'print.yourAddress': 'Deine Straße 1\n12345 Stadt',
+    'kanban.backlog': 'Backlog', 'kanban.inProgress': 'In Progress',
+    'kanban.review': 'Review', 'kanban.done': 'Done',
+    'banner.title': '100% Lokal & Sicher',
+    'banner.text': 'Deine Daten werden ausschließlich auf diesem Gerät gespeichert. Kein Server, keine Cloud. WICHTIG: Sichere deine Daten regelmäßig über den CSV/JSON-Export in den Einstellungen, um Datenverlust beim Löschen des Browser-Caches zu vermeiden!',
+  }
+};
+
+let currentLang = (function() { try { return localStorage.getItem('ff_lang') || 'en'; } catch(e) { return 'en'; } })();
+
+function setLang(lang) {
+  currentLang = lang;
+  try { localStorage.setItem('ff_lang', lang); } catch(e) { /* quota */ }
+  document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  document.getElementById('langDe').classList.toggle('active', lang === 'de');
+  applyTranslations();
+  render();
+}
+
+function t(key) {
+  return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key;
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const val = t(key);
+    if (val) el.placeholder = val;
+  });
+}
+
+// ============================================================================
+// INIT & STATE — with try/catch for localStorage (QA fix 3.1/6.1)
+// ============================================================================
+let data;
+try {
+  data = JSON.parse(localStorage.getItem('ff_data'));
+  if (!data || typeof data !== 'object') throw new Error('bad');
+  if (!Array.isArray(data.projects)) data.projects = [];
+  if (!Array.isArray(data.clients)) data.clients = [];
+  if (!Array.isArray(data.invoices)) data.invoices = [];
+  if (!Array.isArray(data.timeEntries)) data.timeEntries = [];
+  if (!Array.isArray(data.goals)) data.goals = [];
+} catch(e) {
+  data = { projects: [], clients: [], invoices: [], timeEntries: [], goals: [] };
+}
+
+// Migrate old data for Kanban if missing
+data.projects.forEach(p => {
+  if (!p.kanbanStatus) {
+    if (p.status === 'Planung') p.kanbanStatus = 'Backlog';
+    else if (p.status === 'Aktiv') p.kanbanStatus = 'In Progress';
+    else if (p.status === 'Fertig') p.kanbanStatus = 'Done';
+    else p.kanbanStatus = 'Backlog';
+  }
+});
+
+// QA fix 3.2/6.2: wrap save() in try/catch
+function save() {
+  try { localStorage.setItem('ff_data', JSON.stringify(data)); }
+  catch(e) { showToast('Storage full! Cannot save data.', 'error'); }
+}
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
+
+// Localized formatting
+function fmt(num) {
+  const sym = currentLang === 'de' ? '€' : '$';
+  return sym + ' ' + Number(num||0).toLocaleString(currentLang === 'de' ? 'de-DE' : 'en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function fmtK(num) {
+  const sym = currentLang === 'de' ? '€' : '$';
+  return num >= 1000 ? sym + ' ' + (num/1000).toFixed(1) + 'k' : sym + ' ' + num;
+}
+function fmtDate(d) {
+  if (!d) return '\u2014';
+  return new Date(d).toLocaleDateString(currentLang === 'de' ? 'de-DE' : 'en-US', {day:'2-digit', month:'2-digit', year:'numeric'});
+}
+
+// QA fix 3.3/10.1: XSS protection — escape HTML entities
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ============================================================================
+// THEME — with try/catch for localStorage (QA fix 6.3)
+// ============================================================================
+function toggleTheme() {
+  const html = document.documentElement;
+  const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', newTheme);
+  try { localStorage.setItem('ff_theme', newTheme); } catch(e) { /* quota */ }
+  document.getElementById('themeIcon').setAttribute('data-feather', newTheme === 'dark' ? 'moon' : 'sun');
+  if (typeof feather !== 'undefined') feather.replace();
+  renderRevenueChart();
+}
+document.documentElement.setAttribute('data-theme', (function() { try { return localStorage.getItem('ff_theme') || 'dark'; } catch(e) { return 'dark'; } })());
+
+// ============================================================================
+// SIDEBAR MOBILE
+// ============================================================================
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('active');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+}
+
+// ============================================================================
+// TOASTS — with escHtml for XSS (QA fix 3.5)
+// ============================================================================
+function showToast(msg, type='success') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.style.borderLeftColor = type === 'error' ? 'var(--red)' : type === 'info' ? 'var(--yellow)' : 'var(--primary)';
+  const icon = type==='error'?'alert-circle':type==='info'?'info':'check-circle';
+  const color = type==='error'?'var(--red)':type==='info'?'var(--yellow)':'var(--primary)';
+  toast.innerHTML = '<i data-feather="'+icon+'" style="color:'+color+'"></i> <span>'+escHtml(msg)+'</span>';
+  container.appendChild(toast);
+  if (typeof feather !== 'undefined') feather.replace();
+  setTimeout(() => { toast.style.opacity='0'; setTimeout(()=>toast.remove(), 400); }, 3500);
+}
+
+// ============================================================================
+// ROUTING
+// ============================================================================
+let currentPage = 'dashboard';
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if(el) el.classList.add('active');
+  currentPage = name;
+  closeSidebar();
+  render();
+}
+
+// ============================================================================
+// CMD+K / CTRL+K SHORTCUT
+// ============================================================================
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault(); openModal('quickAdd');
+  }
+  // QA fix 4.3: Escape key closes modals
+  if (e.key === 'Escape') {
+    const open = document.querySelector('.modal-overlay.open');
+    if (open) {
+      const id = open.id.replace('modal-', '');
+      closeModal(id);
+    }
+  }
+});
+
+// ============================================================================
+// RENDER HUB
+// ============================================================================
+function render() {
+  applyTranslations();
+  if(currentPage === 'dashboard') renderDashboard();
+  if(currentPage === 'projects') renderProjects();
+  if(currentPage === 'clients') renderClients();
+  if(currentPage === 'invoices') renderInvoices();
+  if(currentPage === 'timer') renderTime();
+  if(currentPage === 'settings') { renderGoals(); calcEarnings(); }
+  updateDropdowns();
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+// ============================================================================
+// DASHBOARD — with escHtml for user data (QA fix 3.3)
+// ============================================================================
+function renderDashboard() {
+  const now = new Date();
+  const currMonth = now.getMonth(); const currYear = now.getFullYear();
+  const prevMonth = currMonth === 0 ? 11 : currMonth - 1;
+  const prevYear = currMonth === 0 ? currYear - 1 : currYear;
+
+  const getRev = (m, y) => data.invoices.filter(i=>i.status==='Bezahlt' && new Date(i.date||i.created).getMonth()===m && new Date(i.date||i.created).getFullYear()===y).reduce((s,i)=>s+Number(i.amount||0),0);
+  const revCurr = getRev(currMonth, currYear);
+  const revPrev = getRev(prevMonth, prevYear);
+  const trendRev = revPrev === 0 ? (revCurr>0?100:0) : ((revCurr-revPrev)/revPrev)*100;
+  
+  const pending = data.invoices.filter(i=>i.status==='Versendet'||i.status==='Überfällig').reduce((s,i)=>s+Number(i.amount||0),0);
+  const activeP = data.projects.filter(p=>p.status==='Aktiv'||p.kanbanStatus==='In Progress').length;
+
+  document.getElementById('dashStats').innerHTML = `
+      <div class="panel stat-card animate-in stagger-1">
+          <div class="stat-header"><span class="stat-title">${t('dashboard.monthRevenue')}</span><div class="stat-icon"><i data-feather="dollar-sign"></i></div></div>
+          <div class="stat-val">${fmt(revCurr)}</div>
+          <div class="trend ${trendRev>=0?'up':'down'}"><i data-feather="${trendRev>=0?'trending-up':'trending-down'}"></i> ${Math.abs(trendRev).toFixed(1)}% ${t('dashboard.vsPrevious')}</div>
+      </div>
+      <div class="panel stat-card animate-in stagger-2">
+          <div class="stat-header"><span class="stat-title">${t('dashboard.pending')}</span><div class="stat-icon" style="color:var(--yellow);background:rgba(245,158,11,0.1)"><i data-feather="clock"></i></div></div>
+          <div class="stat-val">${fmt(pending)}</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">${t('dashboard.inOpenInvoices')}</div>
+      </div>
+      <div class="panel stat-card animate-in stagger-3">
+          <div class="stat-header"><span class="stat-title">${t('dashboard.activeProjectsLabel')}</span><div class="stat-icon" style="color:var(--green);background:rgba(16,185,129,0.1)"><i data-feather="briefcase"></i></div></div>
+          <div class="stat-val">${activeP}</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">${t('dashboard.ofTotal')} ${data.projects.length}</div>
+      </div>
+  `;
+
+  const pList = data.projects.filter(p=>p.status==='Aktiv'||p.kanbanStatus==='In Progress').slice(0,4);
+  document.getElementById('dashProjectsList').innerHTML = pList.length ? pList.map(p=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0.85rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);transition:var(--transition-fast);" onmouseover="this.style.borderColor='rgba(99,102,241,0.3)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div><strong style="display:block;margin-bottom:0.2rem;font-size:0.9rem">${escHtml(p.name)}</strong><span style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-mono)">${t('dashboard.deadline')}: ${fmtDate(p.deadline)}</span></div>
+          <button class="btn btn-secondary btn-sm" onclick="showPage('projects', document.querySelector('.nav-item:nth-child(2)')); setTimeout(()=>editProject('${escHtml(p.id)}'),100);">${t('dashboard.open')}</button>
+      </div>
+  `).join('') : `<div style="color:var(--text-muted);text-align:center;padding:2rem;">${t('dashboard.noActiveProjects')}</div>`;
+
+  renderRevenueChart();
+}
+
+// ============================================================================
+// REVENUE CHART — enhanced with gradient bars + area fill (from JS version)
+// ============================================================================
+function renderRevenueChart() {
+  const el = document.getElementById('revenueChart');
+  if(!el) return;
+  const months = [], revenues = [];
+  const now = new Date();
+  for(let i=5; i>=0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push(d.toLocaleString(currentLang === 'de' ? 'de-DE' : 'en-US', { month: 'short' }));
+    revenues.push(data.invoices.filter(inv => inv.status === 'Bezahlt' && new Date(inv.date||inv.created).getFullYear() === d.getFullYear() && new Date(inv.date||inv.created).getMonth() === d.getMonth()).reduce((s, inv) => s + Number(inv.amount), 0));
+  }
+  const max = Math.max(...revenues, 1000);
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#6366f1';
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  
+  let svg = `<svg viewBox="0 0 600 230" width="100%" height="100%">`;
+  svg += `<defs>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>`;
+  for(let i=0; i<=4; i++) {
+    const y = 20 + i*40; const v = Math.round(max - (i*max/4));
+    svg += `<line x1="50" y1="${y}" x2="580" y2="${y}" stroke="${isDark?'#27272a':'#e4e4e7'}" stroke-width="1"/>`;
+    svg += `<text x="40" y="${y+4}" fill="${isDark?'#71717a':'#a1a1aa'}" font-size="11" text-anchor="end" font-family="Inter, sans-serif">${fmtK(v)}</text>`;
+  }
+  const bw = 36, sp = (530 - 6*bw)/5;
+  let areaPath = '';
+  const barTops = [];
+  revenues.forEach((rev, i) => {
+    const x = 60 + i*(bw+sp) + bw/2;
+    const h = (rev/max)*160;
+    const y = 180 - h;
+    barTops.push({x, y});
+  });
+  if (barTops.length > 1) {
+    areaPath = 'M'+barTops[0].x+','+barTops[0].y;
+    barTops.forEach((pt, i) => { if(i>0) areaPath += ' L'+pt.x+','+pt.y; });
+    areaPath += ' L'+barTops[barTops.length-1].x+',180 L'+barTops[0].x+',180 Z';
+    svg += '<path d="'+areaPath+'" fill="url(#areaGrad)"/>';
+  }
+  revenues.forEach((rev, i) => {
+    const x = 60 + i*(bw+sp), h = (rev/max)*160, y = 180 - h;
+    svg += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="url(#barGrad)" rx="4" class="chart-bar"><title>'+escHtml(fmt(rev))+'</title></rect>';
+    svg += '<text x="'+(x+bw/2)+'" y="'+(y-6)+'" fill="'+(isDark?'#a1a1aa':'#71717a')+'" font-size="10" text-anchor="middle" font-weight="600" font-family="Inter, sans-serif">'+escHtml(fmtK(rev))+'</text>';
+    svg += '<text x="'+(x+bw/2)+'" y="200" fill="'+(isDark?'#a1a1aa':'#71717a')+'" font-size="12" text-anchor="middle" font-weight="500" font-family="Inter, sans-serif">'+escHtml(months[i])+'</text>';
+  });
+  el.innerHTML = svg + '</svg>';
+}
+
+// ============================================================================
+// PROJECTS & KANBAN
+// ============================================================================
+let pViewMode = 'list';
+function toggleProjectView(mode) {
+  pViewMode = mode;
+  document.getElementById('btnViewList').style.background = mode==='list'?'var(--border)':'transparent';
+  document.getElementById('btnViewKanban').style.background = mode==='kanban'?'var(--border)':'transparent';
+  renderProjects();
+}
+
+function renderProjects() {
+  const q = document.getElementById('projectSearch').value.toLowerCase();
+  const filtered = data.projects.filter(p => p.name.toLowerCase().includes(q) || (p.notes||'').toLowerCase().includes(q));
+  
+  if(pViewMode === 'list') {
+    document.getElementById('projectsListView').style.display = 'block';
+    document.getElementById('projectsKanbanView').style.display = 'none';
+    const tbody = document.getElementById('projectsTable');
+    const empty = document.getElementById('projectsEmpty');
+    if(!filtered.length) { tbody.innerHTML = ''; empty.style.display='block'; return; }
+    empty.style.display = 'none';
+    const statusBadge = s => s==='Aktiv'?'badge-green':s==='Fertig'?'badge-violet':'badge-gray';
+    tbody.innerHTML = filtered.map(p => `<tr>
+        <td><strong>${escHtml(p.name)}</strong><div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml((p.notes||'').slice(0,40))}</div></td>
+        <td>${escHtml(data.clients.find(c=>c.id===p.clientId)?.name || '\u2014')}</td>
+        <td><span class="badge ${statusBadge(p.status)}">${escHtml(p.status)}</span></td>
+        <td style="font-family:var(--font-mono);font-weight:600">${fmt(p.budget)}</td>
+        <td style="font-family:var(--font-mono)">${fmtDate(p.deadline)}</td>
+        <td><div class="table-actions"><button class="btn-icon" onclick="editProject('${escHtml(p.id)}')" aria-label="Edit project"><i data-feather="edit-2"></i></button><button class="btn-icon" style="color:var(--red)" onclick="deleteProject('${escHtml(p.id)}')" aria-label="Delete project"><i data-feather="trash-2"></i></button></div></td>
+    </tr>`).join('');
+  } else {
+    document.getElementById('projectsListView').style.display = 'none';
+    const kb = document.getElementById('projectsKanbanView');
+    kb.style.display = 'flex';
+    const cols = [
+      { key: 'Backlog', label: t('kanban.backlog') },
+      { key: 'In Progress', label: t('kanban.inProgress') },
+      { key: 'Review', label: t('kanban.review') },
+      { key: 'Done', label: t('kanban.done') }
+    ];
+    kb.innerHTML = cols.map(c => {
+      const cards = filtered.filter(p => (p.kanbanStatus || 'Backlog') === c.key);
+      return '<div class="kanban-col" ondragover="allowDrop(event, this)" ondragleave="leaveDrop(event, this)" ondrop="drop(event, \''+escHtml(c.key)+'\', this)">'+
+          '<div class="kanban-header"><span>'+escHtml(c.label)+'</span><span class="kanban-count">'+cards.length+'</span></div>'+
+          '<div class="kanban-body">'+
+              cards.map(p=>'<div class="kanban-card" draggable="true" ondragstart="drag(event, \''+escHtml(p.id)+'\')" onclick="editProject(\''+escHtml(p.id)+'\)">'+
+                  '<div class="kanban-card-title">'+escHtml(p.name)+'</div>'+
+                  '<div class="kanban-card-meta"><span>'+escHtml(data.clients.find(cl=>cl.id===p.clientId)?.name||'\u2014')+'</span><span>'+fmtK(p.budget)+'</span></div>'+
+              '</div>').join('')+
+          '</div>'+
+      '</div>';
+    }).join('');
+  }
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function drag(ev, id) { ev.dataTransfer.setData("text/plain", id); ev.target.classList.add('dragging'); }
+function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('drag-over'); }
+function leaveDrop(ev, el) { el.classList.remove('drag-over'); }
+function drop(ev, col, el) {
+  ev.preventDefault(); el.classList.remove('drag-over');
+  const id = ev.dataTransfer.getData("text/plain");
+  const p = data.projects.find(x=>x.id===id);
+  if(p) {
+    p.kanbanStatus = col;
+    if(col==='Done') p.status='Fertig';
+    if(col==='In Progress') p.status='Aktiv';
+    if(col==='Backlog') p.status='Planung';
+    if(col==='Review') p.status='Pause';
+    save(); renderProjects();
+  }
+}
+
+// ============================================================================
+// CLIENTS — with escHtml (QA fix 3.3)
+// ============================================================================
+function renderClients() {
+  const q = document.getElementById('clientSearch').value.toLowerCase();
+  const filtered = data.clients.filter(c => c.name.toLowerCase().includes(q) || (c.company||'').toLowerCase().includes(q));
+  const tbody = document.getElementById('clientsTable');
+  const empty = document.getElementById('clientsEmpty');
+  if(!filtered.length) { tbody.innerHTML = ''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = filtered.map(c => {
+    const pc = data.projects.filter(p=>p.clientId===c.id).length;
+    const rev = data.invoices.filter(i=>i.clientId===c.id&&i.status==='Bezahlt').reduce((s,i)=>s+Number(i.amount||0),0);
+    return '<tr>'+
+        '<td><strong>'+escHtml(c.name)+'</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">'+escHtml(c.company||'')+'</span></td>'+
+        '<td><a href="mailto:'+escHtml(c.email||'')+'" style="color:var(--primary);text-decoration:none;font-size:0.85rem">'+escHtml(c.email||'\u2014')+'</a><br><span style="font-size:0.85rem;color:var(--text-muted)">'+escHtml(c.phone||'\u2014')+'</span></td>'+
+        '<td>'+pc+'</td>'+
+        '<td style="font-family:var(--font-mono);font-weight:700;color:var(--green)">'+fmt(rev)+'</td>'+
+        '<td><button class="btn btn-secondary btn-sm" onclick="genPortalLink(\''+escHtml(c.id)+'\')"><i data-feather="link"></i> '+t('clients.generateLink')+'</button></td>'+
+        '<td><div class="table-actions"><button class="btn-icon" onclick="editClient(\''+escHtml(c.id)+'\')" aria-label="Edit client"><i data-feather="edit-2"></i></button><button class="btn-icon" style="color:var(--red)" onclick="deleteClient(\''+escHtml(c.id)+'\')" aria-label="Delete client"><i data-feather="trash-2"></i></button></div></td>'+
+    '</tr>';
+  }).join('');
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function genPortalLink(id) {
+  const link = 'https://portal.freelanceflow.com/c/'+id.slice(0,8);
+  navigator.clipboard.writeText(link).then(()=>showToast(t('toast.portalLinkCopied'),'success')).catch(()=>prompt('Link:', link));
+}
+
+// ============================================================================
+// INVOICES & PDF — with escHtml (QA fix 3.4)
+// ============================================================================
+function renderInvoices() {
+  const q = document.getElementById('invoiceSearch').value.toLowerCase();
+  const filtered = data.invoices.filter(i => (i.num||'').toLowerCase().includes(q) || (i.desc||'').toLowerCase().includes(q));
+  const tbody = document.getElementById('invoicesTable');
+  const empty = document.getElementById('invoicesEmpty');
+  if(!filtered.length) { tbody.innerHTML = ''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  const sMap = {Bezahlt:'badge-green',Versendet:'badge-yellow',Entwurf:'badge-gray','Überfällig':'badge-red'};
+  const sLabel = {Bezahlt:'Paid',Versendet:'Sent',Entwurf:'Draft','Überfällig':'Overdue'};
+  tbody.innerHTML = filtered.map(i => '<tr>'+
+      '<td><strong style="font-family:var(--font-mono)">'+escHtml(i.num)+'</strong></td>'+
+      '<td>'+escHtml(data.clients.find(c=>c.id===i.clientId)?.name||'\u2014')+'</td>'+
+      '<td style="font-family:var(--font-mono)">'+fmtDate(i.date)+'<br><span style="font-size:0.75rem;color:var(--text-muted)">'+t('invoices.due')+': '+fmtDate(i.due)+'</span></td>'+
+      '<td style="font-weight:700;font-family:var(--font-mono)">'+fmt(i.amount)+'</td>'+
+      '<td><span class="badge '+sMap[i.status]+'">'+escHtml(sLabel[i.status]||i.status)+'</span></td>'+
+      '<td><div class="table-actions">'+
+          (i.status!=='Bezahlt'?'<button class="btn-icon" style="color:var(--green)" title="'+t('invoices.markPaid')+'" onclick="markPaid(\''+escHtml(i.id)+'\')" aria-label="Mark as paid"><i data-feather="check-circle"></i></button>':'')+
+          '<button class="btn-icon" title="'+t('invoices.printPdf')+'" onclick="printInvoice(\''+escHtml(i.id)+'\')" aria-label="Print invoice"><i data-feather="printer"></i></button>'+
+          '<button class="btn-icon" onclick="editInvoice(\''+escHtml(i.id)+'\')" aria-label="Edit invoice"><i data-feather="edit-2"></i></button>'+
+          '<button class="btn-icon" style="color:var(--red)" onclick="deleteInvoice(\''+escHtml(i.id)+'\')" aria-label="Delete invoice"><i data-feather="trash-2"></i></button>'+
+      '</div></td>'+
+  '</tr>').join('');
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function printInvoice(id) {
+  const inv = data.invoices.find(i=>i.id===id);
+  if (!inv) return;
+  const client = data.clients.find(c=>c.id===inv.clientId)||{};
+  document.getElementById('print-view').innerHTML =
+      '<div class="print-header">'+
+          '<div><h2>FreelanceFlow</h2><p style="color:#666;margin-top:0.5rem">'+escHtml(t('print.yourName'))+'<br>'+escHtml(t('print.yourAddress')).replace(/\n/g,'<br>')+'</p></div>'+
+          '<div style="text-align:right"><h1>'+t('print.invoice')+'</h1><p style="color:#666;margin-top:0.5rem">No: <strong>'+escHtml(inv.num)+'</strong><br>Date: '+fmtDate(inv.date)+'<br>Due: '+fmtDate(inv.due)+'</p></div>'+
+      '</div>'+
+      '<div class="print-client"><h3>'+t('print.invoiceTo')+'</h3><p style="margin-top:0.5rem;font-size:1.1rem"><strong>'+escHtml(client.name||'Unknown')+'</strong><br>'+escHtml(client.company||'')+'<br>'+(client.address||'').replace(/\n/g,'<br>')+'</p></div>'+
+      '<table class="print-table">'+
+          '<thead><tr><th>'+t('print.description')+'</th><th style="text-align:right">'+t('print.netAmount')+'</th></tr></thead>'+
+          '<tbody><tr><td>'+escHtml(inv.desc||t('print.services')).replace(/\n/g,'<br>')+'</td><td style="text-align:right">'+fmt(inv.amount)+'</td></tr></tbody>'+
+      '</table>'+
+      '<div class="print-total"><p style="color:#666;font-size:1rem;margin-bottom:0.5rem;font-weight:400">'+t('print.inclVat')+' '+fmt(inv.amount*0.19)+'</p><p>'+t('print.totalAmount')+' <strong style="color:var(--primary)">'+fmt(inv.amount*1.19)+'</strong></p></div>';
+  window.print();
+}
+
+function markPaid(id) { const i=data.invoices.find(x=>x.id===id); if(i){i.status='Bezahlt'; save(); renderInvoices(); renderDashboard(); showToast(t('toast.invoicePaid'));} }
+
+// ============================================================================
+// POMODORO & TIMER
+// ============================================================================
+let tInt = null, tSec = 0, tRun = false, pMode = false, pPhase = 'work';
+const P_WORK = 25*60, P_BREAK = 5*60;
+
+function setTimerMode(m) {
+  if(tRun) return showToast(t('toast.timerRunning'), 'info');
+  pMode = (m === 'pomodoro');
+  document.getElementById('modeManual').classList.toggle('active', !pMode);
+  document.getElementById('modePomodoro').classList.toggle('active', pMode);
+  resetTimer();
+}
+
+function updateTimerDisplay() {
+  const h = String(Math.floor(tSec/3600)).padStart(2,'0');
+  const m = String(Math.floor((tSec%3600)/60)).padStart(2,'0');
+  const s = String(tSec%60).padStart(2,'0');
+  document.getElementById('timerDisplay').textContent = pMode ? m+':'+s : h+':'+m+':'+s;
+  
+  if(pMode) {
+    const total = pPhase==='work'?P_WORK:P_BREAK;
+    const pct = tSec / total;
+    document.getElementById('timerProgress').style.strokeDashoffset = 283 - (pct * 283);
+    document.getElementById('timerProgress').style.stroke = pPhase==='work'?'var(--primary)':'var(--green)';
+    document.getElementById('timerStatusLabel').textContent = pPhase==='work'?t('timer.focusPhase'):t('timer.breakPhase');
+  } else {
+    document.getElementById('timerProgress').style.strokeDashoffset = 0;
+    document.getElementById('timerProgress').style.stroke = 'var(--primary)';
+    document.getElementById('timerStatusLabel').textContent = t('timer.manualTracking');
+  }
+}
+
+function toggleTimer() {
+  if(tRun) {
+    clearInterval(tInt); tRun = false;
+    document.getElementById('timerStartBtn').innerHTML = '<i data-feather="play"></i> <span data-i18n="timer.resume">'+t('timer.resume')+'</span>';
+    if(!pMode && tSec > 0) document.getElementById('timerSaveBtn').style.display = 'block';
+  } else {
+    if(pMode && tSec === 0) tSec = pPhase==='work'?P_WORK:P_BREAK;
+    tInt = setInterval(() => {
+      if(pMode) {
+        tSec--;
+        if(tSec <= 0) {
+          clearInterval(tInt); tRun = false;
+          document.getElementById('timerStartBtn').innerHTML = '<i data-feather="play"></i> <span data-i18n="timer.start">'+t('timer.start')+'</span>';
+          if(pPhase==='work') {
+            showToast(t('timer.pomodoroDone') + ' \u2615', 'success');
+            data.timeEntries.push({ id:uid(), projectId:document.getElementById('timerProject').value, note:(document.getElementById('timerNote').value||'Pomodoro Session')+' (25m)', duration:'00:25:00', date:new Date().toISOString().split('T')[0] });
+            save(); renderTime();
+            pPhase = 'break'; tSec = P_BREAK;
+          } else {
+            showToast(t('timer.breakDone'), 'info');
+            pPhase = 'work'; tSec = P_WORK;
+          }
+        }
+      } else tSec++;
+      updateTimerDisplay();
+    }, 1000);
+    tRun = true;
+    document.getElementById('timerStartBtn').innerHTML = '<i data-feather="pause"></i> <span data-i18n="timer.pause">'+t('timer.pause')+'</span>';
+    document.getElementById('timerSaveBtn').style.display = 'none';
+  }
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function resetTimer() {
+  clearInterval(tInt); tRun = false; tSec = pMode ? P_WORK : 0; pPhase = 'work';
+  updateTimerDisplay();
+  document.getElementById('timerStartBtn').innerHTML = '<i data-feather="play"></i> <span data-i18n="timer.start">'+t('timer.start')+'</span>';
+  document.getElementById('timerSaveBtn').style.display = 'none';
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function saveTimeEntry() {
+  if (tSec <= 0) return showToast('Timer is at zero!', 'error');
+  const h = Math.floor(tSec/3600), m = Math.floor((tSec%3600)/60), s = tSec%60;
+  const d = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  data.timeEntries.push({ id:uid(), projectId:document.getElementById('timerProject').value, note:document.getElementById('timerNote').value, duration:d, date:new Date().toISOString().split('T')[0] });
+  save(); resetTimer(); document.getElementById('timerNote').value=''; renderTime(); showToast(t('toast.timeSaved'));
+}
+
+function renderTime() {
+  const hl = document.getElementById('timeHistoryList');
+  if(!data.timeEntries.length) { hl.innerHTML = '<div class="empty-state" style="padding:2rem"><i data-feather="clock"></i><p>'+t('timer.noEntries')+'</p></div>'; if (typeof feather !== 'undefined') feather.replace(); return; }
+  hl.innerHTML = [...data.timeEntries].reverse().map(e => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:0.85rem 0; border-bottom:1px solid var(--border);">
+          <div><strong style="color:var(--primary);font-variant-numeric:tabular-nums;font-family:var(--font-mono)">${escHtml(e.duration)}</strong><span style="margin-left:1rem;color:var(--text-muted);font-size:0.8rem;font-family:var(--font-mono)">${fmtDate(e.date)}</span><br><span style="font-size:0.85rem">${escHtml(data.projects.find(p=>p.id===e.projectId)?.name||t('timer.general'))} - ${escHtml(e.note||t('timer.noNote'))}</span></div>
+          <button class="btn-icon" style="color:var(--red)" onclick="deleteTimeEntry('${escHtml(e.id)}')" aria-label="Delete entry"><i data-feather="trash-2"></i></button>
+      </div>
+  `).join('');
+  if (typeof feather !== 'undefined') feather.replace();
+}
+function deleteTimeEntry(id) { data.timeEntries=data.timeEntries.filter(x=>x.id!==id); save(); renderTime(); }
+
+// ============================================================================
+// SETTINGS & GOALS — with division-by-zero guard (QA fix 3.9)
+// ============================================================================
+function calcEarnings() {
+  const r = Number(document.getElementById('calcRate').value)||0;
+  const h = Number(document.getElementById('calcHours').value)||0;
+  document.getElementById('calcMonth').textContent = fmt(r * h * 4.33);
+  document.getElementById('calcYear').textContent = fmt(r * h * 52);
+}
+
+function renderGoals() {
+  const gc = document.getElementById('goalsContainer');
+  if(!data.goals.length) { gc.innerHTML = '<p style="color:var(--text-muted);font-size:0.875rem">'+t('settings.noGoals')+'</p>'; return; }
+  gc.innerHTML = data.goals.map(g => {
+    const p = g.target > 0 ? Math.min(100, Math.round((g.current/g.target)*100)) : 0;
+    return '<div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.1rem; margin-bottom:0.75rem;">'+
+        '<div style="display:flex; justify-content:space-between; margin-bottom:0.7rem;"><strong style="font-size:0.9rem">'+escHtml(g.name)+'</strong><button class="btn-icon" style="padding:0;color:var(--red)" onclick="deleteGoal(\''+escHtml(g.id)+'\')" aria-label="Delete goal"><i data-feather="trash-2" style="width:14px;height:14px"></i></button></div>'+
+        '<div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.4rem;font-family:var(--font-mono)"><span>'+fmt(g.current)+'</span><span>'+fmt(g.target)+'</span></div>'+
+        '<div style="height:6px; background:var(--border); border-radius:3px; overflow:hidden;"><div style="height:100%; width:'+p+'%; background:var(--gradient-primary); border-radius:3px; transition: width 0.5s ease;"></div></div>'+
+    '</div>';
+  }).join('');
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+// ============================================================================
+// DATA EXPORT / IMPORT — with CSV injection sanitization (QA fix 10.5)
+// ============================================================================
+function sanitizeCsvValue(val) {
+  const s = String(val||'');
+  if (/^[=+\-@\t\r]/.test(s)) return "'" + s;
+  return s;
+}
+
+function exportCSV(type) {
+  let arr, filename;
+  if (type === 'revenue') {
+    arr = data.invoices.filter(i => i.status === 'Bezahlt').map(i => ({
+      date: i.date, client: (data.clients.find(c=>c.id===i.clientId)||{}).name || '',
+      invoice: i.num, amount: i.amount
+    }));
+    filename = 'revenue';
+  } else {
+    arr = data[type];
+    filename = type;
+  }
+  if(!arr || !arr.length) return showToast(t('toast.noData'), 'error');
+  const keys = Object.keys(arr[0]).filter(k=>k!=='id'&&k!=='created'&&k!=='kanbanStatus');
+  let csv = keys.join(',') + '\n' + arr.map(obj => keys.map(k => {
+    return '"' + sanitizeCsvValue(obj[k]).replace(/"/g,'""') + '"';
+  }).join(',')).join('\n');
+  const bom = '\uFEFF';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([bom + csv], {type:'text/csv;charset=utf-8;'}));
+  a.download = 'freelanceflow_'+filename+'_'+new Date().toISOString().split('T')[0]+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  showToast(t('toast.exportSuccess'), 'success');
+}
+
+function exportJSON(type) {
+  let blob;
+  if (type) {
+    const arr = data[type];
+    if(!arr || !arr.length) return showToast(t('toast.noData'), 'error');
+    const clean = arr.map(obj => { const o = {...obj}; delete o.created; return o; });
+    blob = new Blob([JSON.stringify(clean, null, 2)], {type:'application/json;charset=utf-8;'});
+  } else {
+    blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'freelanceflow_'+(type||'backup')+'_'+new Date().toISOString().split('T')[0]+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  showToast(t('toast.exportSuccess'), 'success');
+}
+
+// ============================================================================
+// MODALS & CRUD — with focus trap, Escape key, click-outside (QA fixes 4.3/4.4/7.2)
+// ============================================================================
+let currentModal = null;
+
+function openModal(name) {
+  // Close any open modal first (QA fix 5.4)
+  document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+  if(name==='project'||name==='invoice') updateDropdowns();
+  document.getElementById('modal-'+name).classList.add('open');
+  currentModal = name;
+  // Focus first focusable element
+  setTimeout(() => {
+    const modal = document.querySelector('#modal-'+name+' .modal');
+    const focusable = modal && modal.querySelector('input, select, textarea, button');
+    if (focusable) focusable.focus();
+  }, 100);
+}
+
+function closeModal(name) {
+  document.getElementById('modal-'+name).classList.remove('open');
+  currentModal = null;
+  if(name==='project') { ['pName','pBudget','pDeadline','pNotes','editProjectId'].forEach(id=>document.getElementById(id).value=''); document.getElementById('projectModalTitle').innerHTML='<i data-feather="folder-plus"></i> '+t('modal.project.new'); }
+  if(name==='client') { ['cName','cCompany','cEmail','cPhone','cAddress','editClientId'].forEach(id=>document.getElementById(id).value=''); document.getElementById('clientModalTitle').innerHTML='<i data-feather="user-plus"></i> '+t('modal.client.new'); }
+  if(name==='invoice') { ['iNum','iAmount','iDate','iDue','iDesc','editInvoiceId'].forEach(id=>document.getElementById(id).value=''); document.getElementById('invoiceModalTitle').innerHTML='<i data-feather="file-plus"></i> '+t('modal.invoice.new'); }
+  if(name==='goal') { ['gName','gTarget','gCurrent'].forEach(id=>document.getElementById(id).value=''); }
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+// QA fix 4.4: click outside modal closes it
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) {
+      const name = overlay.id.replace('modal-', '');
+      closeModal(name);
+    }
+  });
+});
+
+function updateDropdowns() {
+  const opts = '<option value="">'+t('modal.selectPlease')+'</option>' + data.clients.map(c=>'<option value="'+escHtml(c.id)+'">'+escHtml(c.name)+'</option>').join('');
+  const pel=document.getElementById('pClient'), iel=document.getElementById('iClient');
+  if(pel) pel.innerHTML = opts; if(iel) iel.innerHTML = opts;
+  const tel = document.getElementById('timerProject');
+  if(tel) { const val=tel.value; tel.innerHTML = '<option value="">'+t('timer.noProject')+'</option>' + data.projects.map(p=>'<option value="'+escHtml(p.id)+'">'+escHtml(p.name)+'</option>').join(''); tel.value=val; }
+}
+
+// Projects
+function saveProject() {
+  const id = document.getElementById('editProjectId').value;
+  const n = document.getElementById('pName').value.trim();
+  if(!n) return showToast(t('toast.projectNameMissing'), 'error');
+  const budget = document.getElementById('pBudget').value;
+  if (budget !== '' && (isNaN(Number(budget)) || Number(budget) < 0)) return showToast('Invalid budget', 'error');
+  const statusVal = document.getElementById('pStatus').value;
+  const kanbanMap = {'Planung':'Backlog','Aktiv':'In Progress','Pause':'Review','Fertig':'Done','Abgesagt':'Backlog'};
+  const p = {
+    id:id||uid(), name:n, clientId:document.getElementById('pClient').value,
+    budget:Number(budget)||0, status:statusVal,
+    kanbanStatus:kanbanMap[statusVal]||'Backlog',
+    deadline:document.getElementById('pDeadline').value,
+    notes:document.getElementById('pNotes').value, created:Date.now()
+  };
+  if(id) { const i = data.projects.findIndex(x=>x.id===id); if(i>-1) { p.created=data.projects[i].created; data.projects[i]=p; } } else data.projects.push(p);
+  save(); closeModal('project'); renderProjects(); renderDashboard(); showToast(t('toast.projectSaved'));
+}
+
+function editProject(id) {
+  const p=data.projects.find(x=>x.id===id);
+  if(!p) return;
+  openModal('project');
+  document.getElementById('editProjectId').value=id;
+  document.getElementById('projectModalTitle').innerHTML='<i data-feather="edit"></i> '+t('modal.project.edit');
+  document.getElementById('pName').value=p.name;
+  document.getElementById('pClient').value=p.clientId||'';
+  document.getElementById('pBudget').value=p.budget||'';
+  document.getElementById('pStatus').value=p.status==='Planung'?'Planung':p.status==='Aktiv'?'Aktiv':p.status==='Fertig'?'Fertig':p.status;
+  document.getElementById('pDeadline').value=p.deadline||'';
+  document.getElementById('pNotes').value=p.notes||'';
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function deleteProject(id) {
+  if(!confirm(t('toast.confirmDelete'))) return;
+  data.projects=data.projects.filter(x=>x.id!==id);
+  save(); renderProjects(); renderDashboard(); showToast(t('toast.deleted'), 'info');
+}
+
+// Clients
+function saveClient() {
+  const id = document.getElementById('editClientId').value;
+  const n = document.getElementById('cName').value.trim();
+  if(!n) return showToast(t('toast.clientNameMissing'), 'error');
+  const email = document.getElementById('cEmail').value.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showToast('Invalid email', 'error');
+  const c = {
+    id:id||uid(), name:n,
+    company:document.getElementById('cCompany').value,
+    email:email,
+    phone:document.getElementById('cPhone').value,
+    address:document.getElementById('cAddress').value,
+    created:Date.now()
+  };
+  if(id) { const i = data.clients.findIndex(x=>x.id===id); if(i>-1) { c.created=data.clients[i].created; data.clients[i]=c; } } else data.clients.push(c);
+  save(); closeModal('client'); renderClients(); showToast(t('toast.clientSaved'));
+}
+
+function editClient(id) {
+  const c=data.clients.find(x=>x.id===id);
+  if(!c) return;
+  openModal('client');
+  document.getElementById('editClientId').value=id;
+  document.getElementById('clientModalTitle').innerHTML='<i data-feather="edit"></i> '+t('modal.client.edit');
+  document.getElementById('cName').value=c.name||'';
+  document.getElementById('cCompany').value=c.company||'';
+  document.getElementById('cEmail').value=c.email||'';
+  document.getElementById('cPhone').value=c.phone||'';
+  document.getElementById('cAddress').value=c.address||'';
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function deleteClient(id) {
+  if(!confirm(t('toast.confirmDelete'))) return;
+  data.clients=data.clients.filter(x=>x.id!==id);
+  save(); renderClients(); showToast(t('toast.deleted'), 'info');
+}
+
+// Invoices — with number validation (QA fix 5.6)
+function saveInvoice() {
+  const id = document.getElementById('editInvoiceId').value;
+  const num = document.getElementById('iNum').value.trim();
+  const amt = document.getElementById('iAmount').value;
+  if(!num||!amt) return showToast(t('toast.invoiceFieldsMissing'), 'error');
+  if (isNaN(Number(amt)) || Number(amt) < 0) return showToast('Invalid amount', 'error');
+  const clientId = document.getElementById('iClient').value;
+  if (!clientId) return showToast('Please select a client', 'error');
+  const inv = {
+    id:id||uid(), num, clientId,
+    amount:Number(amt),
+    status:document.getElementById('iStatus').value,
+    date:document.getElementById('iDate').value || new Date().toISOString().split('T')[0],
+    due:document.getElementById('iDue').value,
+    desc:document.getElementById('iDesc').value,
+    created:Date.now()
+  };
+  if(id) { const i = data.invoices.findIndex(x=>x.id===id); if(i>-1) { inv.created=data.invoices[i].created; data.invoices[i]=inv; } } else data.invoices.push(inv);
+  save(); closeModal('invoice'); renderInvoices(); renderDashboard(); showToast(t('toast.invoiceSaved'));
+}
+
+function editInvoice(id) {
+  const i=data.invoices.find(x=>x.id===id);
+  if(!i) return;
+  openModal('invoice');
+  document.getElementById('editInvoiceId').value=id;
+  document.getElementById('invoiceModalTitle').innerHTML='<i data-feather="edit"></i> '+t('modal.invoice.edit');
+  document.getElementById('iNum').value=i.num;
+  document.getElementById('iClient').value=i.clientId||'';
+  document.getElementById('iAmount').value=i.amount;
+  document.getElementById('iStatus').value=i.status;
+  document.getElementById('iDate').value=i.date||'';
+  document.getElementById('iDue').value=i.due||'';
+  document.getElementById('iDesc').value=i.desc||'';
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+function deleteInvoice(id) {
+  if(!confirm(t('toast.confirmDelete'))) return;
+  data.invoices=data.invoices.filter(x=>x.id!==id);
+  save(); renderInvoices(); renderDashboard(); showToast(t('toast.deleted'), 'info');
+}
+
+// Goals
+function saveGoal() {
+  const n = document.getElementById('gName').value.trim();
+  const tgt = document.getElementById('gTarget').value;
+  const cur = document.getElementById('gCurrent').value;
+  if(!n||!tgt) return showToast(t('toast.goalFillRequired'), 'error');
+  if (isNaN(Number(tgt)) || Number(tgt) < 0) return showToast('Invalid target', 'error');
+  data.goals.push({ id:uid(), name:n, target:Number(tgt), current:Number(cur||0) });
+  save(); closeModal('goal'); renderGoals(); showToast(t('toast.goalSaved'));
+}
+
+function deleteGoal(id) { data.goals=data.goals.filter(x=>x.id!==id); save(); renderGoals(); showToast(t('toast.deleted'), 'info'); }
+
+// ============================================================================
+// INIT RUN — with guarded feather.replace() (QA fix 9.1)
+// ============================================================================
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof feather !== 'undefined') feather.replace();
+  const savedTheme = (function() { try { return localStorage.getItem('ff_theme'); } catch(e) { return null; } })();
+  document.getElementById('themeIcon').setAttribute('data-feather', savedTheme === 'light' ? 'sun' : 'moon');
+  document.getElementById('langEn').classList.toggle('active', currentLang === 'en');
+  document.getElementById('langDe').classList.toggle('active', currentLang === 'de');
+  render();
+});
+</script>
+</body>
+</html>

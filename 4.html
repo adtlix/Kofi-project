@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TailwindKit Pro — Component Library</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Prism.js for Syntax Highlighting -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    
+    /* Smooth Transitions */
+    * { transition-property: background-color, border-color, color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    
+    /* Animations & Effects */
+    .card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.15); }
+    
+    /* Staggered card entrance */
+    .card-lift { animation: cardSlideUp 0.4s ease forwards; opacity: 0; }
+    @keyframes cardSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .card-lift:nth-child(1) { animation-delay: 0.05s; }
+    .card-lift:nth-child(2) { animation-delay: 0.1s; }
+    .card-lift:nth-child(3) { animation-delay: 0.15s; }
+    .card-lift:nth-child(4) { animation-delay: 0.2s; }
+    
+    /* Header shimmer */
+    header { animation: headerSlide 0.4s ease; }
+    @keyframes headerSlide { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    
+    /* Sidebar slide-in */
+    aside { animation: sidebarSlide 0.3s ease; }
+    @keyframes sidebarSlide { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    
+    /* Glow effect on dark mode */
+    .glass-panel { position: relative; }
+    .glass-panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), transparent); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 10; border-radius: 1rem 1rem 0 0; }
+    .glass-panel:hover::before { opacity: 1; }
+    
+    .skeleton { animation: pulse 1.5s infinite; background: linear-gradient(90deg, #111827 0%, #1f2937 50%, #111827 100%); background-size: 200% 100%; }
+    @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    
+    .glass-panel { background: rgba(17, 24, 39, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    
+    /* Sidebar nav item hover glow */
+    nav a:hover { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.1); }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+    /* Fix Prism pre background */
+    pre[class*="language-"] { background: transparent !important; margin: 0; }
+    
+    /* Multi-copy bar animation */
+    #multiCopyBar { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    
+    /* Focus ring enhancement */
+    input:focus, select:focus, button:focus-visible { outline: 2px solid rgba(6, 182, 212, 0.5); outline-offset: 2px; }
+  </style>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          keyframes: {
+            carousel: {
+              '0%, 25%': { transform: 'translateX(0)' },
+              '33%, 58%': { transform: 'translateX(-33.333%)' },
+              '66%, 91%': { transform: 'translateX(-66.666%)' },
+              '100%': { transform: 'translateX(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-950 text-gray-100 h-screen overflow-hidden flex flex-col">
+
+  <!-- HEADER -->
+  <header class="h-16 shrink-0 z-50 flex items-center justify-between px-6 bg-gray-900/90 backdrop-blur-md border-b border-white/5 relative shadow-lg">
+    <div class="absolute inset-0 bg-gradient-to-r from-cyan-600/10 to-blue-600/10 pointer-events-none"></div>
+    <div class="flex items-center gap-4 relative z-10">
+      <a href="../index.html" class="text-gray-400 text-sm hover:text-white transition-colors bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 flex items-center gap-2">
+        <span>←</span> Back
+      </a>
+      <div class="h-5 w-px bg-white/10"></div>
+      <span class="font-extrabold text-xl bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent flex items-center gap-2">
+        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        TailwindKit Pro
+      </span>
+    </div>
+    <div class="flex items-center gap-4 relative z-10">
+      <span class="text-xs font-semibold text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded-full border border-cyan-400/20" id="compCountBadge">0 components</span>
+      <button onclick="toggleDark()" class="p-2 text-sm font-semibold bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-all flex items-center gap-2" id="darkToggle" title="Toggle Dark Mode">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- SIDEBAR -->
+    <aside class="w-72 shrink-0 h-full overflow-y-auto border-r border-white/5 bg-gray-950 flex flex-col py-5 shadow-2xl relative z-40">
+      <div class="px-5 mb-6">
+        <div class="relative group">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 group-focus-within:text-cyan-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="searchInput" placeholder="Search... (Press '/')" class="w-full bg-gray-900 border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-sm outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 text-gray-200 transition-all shadow-inner placeholder-gray-600" oninput="handleSearch(this.value)">
+        </div>
+      </div>
+      
+      <div class="px-5 mb-2 flex items-center justify-between text-xs font-bold text-gray-600 uppercase tracking-wider">
+        <span>Library</span>
+      </div>
+      <nav class="space-y-1 px-3 mb-8">
+        <button onclick="showFavorites()" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-all group text-left">
+          <span class="text-yellow-500 group-hover:scale-110 transition-transform">⭐</span> Favorites 
+          <span id="favCountSidebar" class="ml-auto bg-gray-800 text-gray-400 group-hover:bg-yellow-500/20 group-hover:text-yellow-500 py-0.5 px-2.5 rounded-full text-[10px] font-bold transition-colors">0</span>
+        </button>
+        <button onclick="showRecent()" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-all group text-left">
+          <span class="text-cyan-500 group-hover:scale-110 transition-transform">🕒</span> Recently Viewed
+        </button>
+        <button onclick="exportFavorites()" class="w-full mt-2 flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:bg-blue-600 hover:text-white transition-all group text-left border border-transparent hover:border-blue-500/50">
+          <span class="opacity-70 group-hover:opacity-100">📥</span> Export Favorites
+        </button>
+      </nav>
+
+      <div class="px-5 mb-2 flex items-center justify-between text-xs font-bold text-gray-600 uppercase tracking-wider">
+        <span>Categories</span>
+      </div>
+      <nav id="sidebarNav" class="space-y-1 px-3 pb-8 flex-1"></nav>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="flex-1 overflow-y-auto h-full bg-[#0B1120] relative scroll-smooth" id="mainScrollArea">
+      <div class="max-w-7xl mx-auto p-8 space-y-16" id="componentArea"></div>
+    </main>
+  </div>
+
+  <!-- MULTI-COPY FLOATING BAR -->
+  <div id="multiCopyBar" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 border border-white/10 rounded-full pl-6 pr-2 py-2 flex items-center gap-6 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] transition-all duration-300 translate-y-32 z-50">
+    <span id="multiCopyCount" class="text-white font-semibold text-sm">2 components selected</span>
+    <button onclick="copySelected()" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg transition-all transform hover:scale-105 active:scale-95">Copy All Code</button>
+  </div>
+
+  <!-- IFRAME PREVIEW MODAL -->
+  <div id="iframeModal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex flex-col transition-opacity">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-gray-950 shadow-lg">
+      <div class="flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+        <h3 class="text-white font-bold text-sm ml-4 tracking-wide text-gray-400 uppercase">Isolated Preview</h3>
+      </div>
+      <button onclick="closeIframePreview()" class="text-gray-400 hover:text-white font-bold px-3 py-1 bg-white/5 hover:bg-white/10 rounded-lg border border-white/10 transition-all text-sm flex items-center gap-2">
+        ✕ Close (Esc)
+      </button>
+    </div>
+    <div class="flex-1 w-full bg-white dark:bg-gray-950 relative">
+      <iframe id="previewIframe" class="w-full h-full border-0"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // ===== DATA MODEL =====
+    const categories = [
+      {
+        id: 'buttons', name: '🔘 Buttons', components: [
+          { name: 'Primary Button', desc: 'Standard primary action', code: `<button class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors">Primary</button>` },
+          { name: 'Secondary Button', desc: 'Alternative action', code: `<button class="px-6 py-2.5 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-800 dark:text-white font-semibold rounded-lg border border-gray-300 dark:border-gray-700 transition-colors">Secondary</button>` },
+          { name: 'Outline Button', desc: 'Ghost style with border', code: `<button class="px-6 py-2.5 border-2 border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 font-semibold rounded-lg transition-colors">Outline</button>` },
+          { name: 'Danger Button', desc: 'Destructive action', code: `<button class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors shadow-sm">Delete Account</button>` },
+          { name: 'Icon Button', desc: 'Button containing an SVG icon', code: `<button class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>Add New Item</button>` }
+        ]
+      },
+      {
+        id: 'forms', name: '📝 Forms', components: [
+          { name: 'Text Input', desc: 'Standard text field with label', code: `<div><label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Email Address</label><input type="email" placeholder="you@example.com" class="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm"></div>` },
+          { name: 'Toggle Switch', desc: 'Animated checkbox toggle', code: `<label class="flex items-center gap-3 cursor-pointer"><div class="relative"><input type="checkbox" class="sr-only peer" checked><div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div></div><span class="text-sm font-medium text-gray-700 dark:text-gray-300">Enable features</span></label>` },
+          { name: 'Search Bar', desc: 'Input with icon and button', code: `<div class="flex gap-2 w-full max-w-md"><div class="relative flex-1"><svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><input type="text" placeholder="Search..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"></div><button class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors shadow-sm">Search</button></div>` }
+        ]
+      },
+      {
+        id: 'cards', name: '🃏 Cards', components: [
+          { name: 'Product Card', desc: 'Ecommerce item view', code: `<div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl transition-shadow w-72"><div class="h-48 bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-400 text-sm font-medium">Product Image</div><div class="p-5"><h3 class="font-bold text-gray-900 dark:text-white text-lg">Premium Headphones</h3><p class="text-gray-500 dark:text-gray-400 text-sm mt-1 mb-4">High fidelity sound with active noise cancellation.</p><div class="flex items-center justify-between"><span class="text-2xl font-black text-blue-600">$299</span><button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors">Add to Cart</button></div></div></div>` },
+          { name: 'Pricing Card', desc: 'Subscription plan display', code: `<div class="bg-white dark:bg-gray-800 border-2 border-blue-500 rounded-2xl p-8 w-80 shadow-2xl relative"><div class="absolute top-0 right-8 -translate-y-1/2 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Most Popular</div><div class="text-sm font-bold text-blue-600 mb-2">PRO PLAN</div><div class="text-5xl font-black text-gray-900 dark:text-white mb-2">$49<span class="text-lg font-normal text-gray-400">/mo</span></div><p class="text-sm text-gray-500 dark:text-gray-400 mb-6 border-b border-gray-100 dark:border-gray-700 pb-6">Perfect for growing businesses and teams.</p><ul class="space-y-3 mb-8 text-sm"><li class="flex items-center gap-3 text-gray-600 dark:text-gray-300"><div class="w-5 h-5 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-500 text-xs">✓</div> Unlimited projects</li><li class="flex items-center gap-3 text-gray-600 dark:text-gray-300"><div class="w-5 h-5 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-500 text-xs">✓</div> Priority 24/7 support</li><li class="flex items-center gap-3 text-gray-600 dark:text-gray-300"><div class="w-5 h-5 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-500 text-xs">✓</div> Advanced analytics</li></ul><button class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors shadow-md">Get Started Now</button></div>` }
+        ]
+      },
+      {
+        id: 'navbar', name: '🧭 Navbar', components: [
+          { name: 'Minimal Navbar', desc: 'Simple logo and links', code: `<nav class="flex items-center justify-between px-6 py-4 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 w-full rounded-xl"><div class="font-bold text-xl text-blue-600">Logo</div><div class="flex gap-6"><a href="#" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 transition-colors">Home</a><a href="#" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 transition-colors">About</a><a href="#" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 transition-colors">Contact</a></div></nav>` },
+          { name: 'Full with Profile', desc: 'Logo, links, and user profile', code: `<nav class="flex items-center justify-between px-6 py-4 bg-white dark:bg-gray-900 shadow-sm w-full rounded-xl border border-gray-100 dark:border-gray-800"><div class="flex items-center gap-8"><div class="font-black text-xl text-blue-600 tracking-tight">AppBase</div><div class="hidden md:flex gap-6"><a href="#" class="text-sm font-semibold text-gray-900 dark:text-white">Dashboard</a><a href="#" class="text-sm font-medium text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Team</a><a href="#" class="text-sm font-medium text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Projects</a></div></div><div class="flex items-center gap-4"><button class="text-gray-400 hover:text-blue-600 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></button><div class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 text-sm font-bold border border-blue-200 dark:border-blue-800 cursor-pointer">JS</div></div></nav>` },
+          { name: 'Dark with CTA', desc: 'Dark theme with call to action', code: `<nav class="flex items-center justify-between px-8 py-4 bg-gray-900 w-full rounded-xl shadow-lg border border-gray-800"><div class="font-bold text-xl text-white flex items-center gap-2"><div class="w-6 h-6 bg-blue-500 rounded-md"></div>Startup</div><div class="flex items-center gap-6"><a href="#" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Log in</a><button class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">Sign up free</button></div></nav>` }
+        ]
+      },
+      {
+        id: 'charts', name: '📊 Charts', components: [
+          { name: 'CSS Bar Chart', desc: 'Built purely with flexbox', code: `<div class="flex items-end gap-3 h-48 w-full max-w-sm bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm"><div class="w-full bg-blue-500 rounded-t-md transition-all hover:opacity-80 relative group" style="height: 40%"><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$4k</div></div><div class="w-full bg-blue-400 rounded-t-md transition-all hover:opacity-80" style="height: 70%"></div><div class="w-full bg-blue-600 rounded-t-md transition-all hover:opacity-80" style="height: 100%"></div><div class="w-full bg-blue-500 rounded-t-md transition-all hover:opacity-80" style="height: 50%"></div><div class="w-full bg-blue-400 rounded-t-md transition-all hover:opacity-80" style="height: 80%"></div><div class="w-full bg-blue-300 rounded-t-md transition-all hover:opacity-80" style="height: 60%"></div></div>` },
+          { name: 'Donut Chart', desc: 'Conic gradient donut', code: `<div class="w-40 h-40 rounded-full relative shadow-sm" style="background: conic-gradient(from 0deg, #3b82f6 0% 40%, #10b981 40% 75%, #f59e0b 75% 100%);"><div class="absolute inset-3 bg-white dark:bg-gray-950 rounded-full flex items-center justify-center shadow-inner"><div class="text-center"><div class="text-xs text-gray-500 font-medium uppercase tracking-widest mb-0.5">Total</div><div class="font-black text-2xl text-gray-900 dark:text-white">100%</div></div></div></div>` },
+          { name: 'Line Chart', desc: 'SVG inline line chart', code: `<div class="w-full max-w-md p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-gray-900 dark:text-white">Revenue</h3><span class="text-green-500 text-sm font-semibold">+14.5%</span></div><svg class="w-full h-32 overflow-visible" viewBox="0 0 100 50" preserveAspectRatio="none"><polyline fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,40 20,30 40,35 60,10 80,20 100,5" /><path fill="url(#lineGrad)" d="M0,40 L20,30 L40,35 L60,10 L80,20 L100,5 L100,50 L0,50 Z" opacity="0.15"/><defs><linearGradient id="lineGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs></svg></div>` }
+        ]
+      },
+      {
+        id: 'modals', name: '🎭 Modals', components: [
+          { name: 'Basic Modal', desc: 'Standard centered dialog', code: `<div class="relative w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-8 border border-gray-100 dark:border-gray-800"><h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Modal Title</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-8 leading-relaxed">This is a basic modal description. It provides context to the user about the action they are about to take.</p><div class="flex justify-end gap-3"><button class="px-5 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-sm">Cancel</button><button class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors text-sm shadow-md">Confirm Action</button></div></div>` },
+          { name: 'Danger Confirmation', desc: 'Destructive action modal', code: `<div class="relative w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-8 border border-gray-100 dark:border-gray-800 flex gap-5"><div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0 text-red-600 text-xl border border-red-200 dark:border-red-800/50">⚠️</div><div><h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">Delete Account</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-6 leading-relaxed">Are you sure you want to delete your account? All of your data will be permanently removed. This action cannot be undone.</p><div class="flex gap-3"><button class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-semibold rounded-lg text-sm hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Cancel</button><button class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg text-sm shadow-md transition-colors">Yes, delete it</button></div></div></div>` }
+        ]
+      },
+      {
+        id: 'tables', name: '📋 Tables', components: [
+          { name: 'Striped Table', desc: 'Alternating row colors', code: `<div class="w-full overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"><table class="w-full text-sm text-left"><thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 font-semibold uppercase text-xs tracking-wider"><tr><th class="px-6 py-4">Product Name</th><th class="px-6 py-4">Price</th><th class="px-6 py-4">Status</th></tr></thead><tbody class="text-gray-900 dark:text-gray-100"><tr class="bg-white dark:bg-gray-900"><td class="px-6 py-4 font-medium">MacBook Pro 16"</td><td class="px-6 py-4 text-gray-500">$2,499</td><td class="px-6 py-4"><span class="px-2.5 py-1 text-xs font-bold rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">In Stock</span></td></tr><tr class="bg-gray-50 dark:bg-gray-800/30"><td class="px-6 py-4 font-medium">iPhone 14 Pro</td><td class="px-6 py-4 text-gray-500">$999</td><td class="px-6 py-4"><span class="px-2.5 py-1 text-xs font-bold rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">Low Stock</span></td></tr><tr class="bg-white dark:bg-gray-900"><td class="px-6 py-4 font-medium">AirPods Max</td><td class="px-6 py-4 text-gray-500">$549</td><td class="px-6 py-4"><span class="px-2.5 py-1 text-xs font-bold rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400">Out of Stock</span></td></tr></tbody></table></div>` },
+          { name: 'Table with Actions', desc: 'Table including buttons', code: `<div class="w-full overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm"><table class="w-full text-sm text-left"><thead class="border-b border-gray-200 dark:border-gray-800 text-gray-500 font-medium"><tr><th class="px-6 py-4">User</th><th class="px-6 py-4">Role</th><th class="px-6 py-4 text-right">Actions</th></tr></thead><tbody class="divide-y divide-gray-100 dark:divide-gray-800 text-gray-900 dark:text-gray-100"><tr><td class="px-6 py-4 flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">AJ</div><div><div class="font-medium">Alice Johnson</div><div class="text-xs text-gray-500">alice@example.com</div></div></td><td class="px-6 py-4 text-gray-500">Administrator</td><td class="px-6 py-4 text-right"><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors">Edit</button></td></tr><tr><td class="px-6 py-4 flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-xs">BS</div><div><div class="font-medium">Bob Smith</div><div class="text-xs text-gray-500">bob@example.com</div></div></td><td class="px-6 py-4 text-gray-500">Editor</td><td class="px-6 py-4 text-right"><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors">Edit</button></td></tr></tbody></table></div>` }
+        ]
+      },
+      {
+        id: 'chat', name: '💬 Chat Bubbles', components: [
+          { name: 'User Message', desc: 'Outgoing message style', code: `<div class="flex gap-3 flex-row-reverse w-full max-w-sm"><div class="w-8 h-8 rounded-full bg-blue-500 flex-shrink-0 border-2 border-white dark:border-gray-900 shadow-sm"></div><div class="bg-blue-600 p-4 rounded-2xl rounded-tr-sm text-sm text-white shadow-md leading-relaxed">Hey there! Could you help me with the new integration? It seems to be failing on the last step.</div></div>` },
+          { name: 'Assistant Message', desc: 'Incoming message style', code: `<div class="flex gap-3 w-full max-w-sm"><div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex-shrink-0 border-2 border-white dark:border-gray-900 shadow-sm flex items-center justify-center text-lg">🤖</div><div class="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 p-4 rounded-2xl rounded-tl-sm text-sm text-gray-800 dark:text-gray-200 shadow-sm leading-relaxed">Of course! I'd be happy to help. What specific error message are you seeing on the last step?</div></div>` }
+        ]
+      },
+      {
+        id: 'toasts', name: '🔔 Toasts', components: [
+          { name: 'Success Toast', desc: 'Positive feedback notification', code: `<div class="bg-white dark:bg-gray-900 border-l-4 border-green-500 shadow-xl rounded-r-xl p-4 flex items-start gap-4 w-80"><div class="text-green-500 mt-0.5 bg-green-50 dark:bg-green-900/20 rounded-full p-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div class="flex-1"><h4 class="font-bold text-sm text-gray-900 dark:text-white">Successfully Saved</h4><p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Your profile settings have been securely updated.</p></div><button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button></div>` },
+          { name: 'Warning Toast', desc: 'Cautionary notification', code: `<div class="bg-white dark:bg-gray-900 border-l-4 border-yellow-500 shadow-xl rounded-r-xl p-4 flex items-start gap-4 w-80"><div class="text-yellow-500 mt-0.5 bg-yellow-50 dark:bg-yellow-900/20 rounded-full p-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div><div class="flex-1"><h4 class="font-bold text-sm text-gray-900 dark:text-white">Storage Almost Full</h4><p class="text-xs text-gray-500 dark:text-gray-400 mt-1">You have used 95% of your available storage.</p></div><button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button></div>` }
+        ]
+      },
+      {
+        id: 'tabs', name: '🗂 Tabs', components: [
+          { name: 'Underline Tabs', desc: 'Standard underline style', code: `<div class="border-b border-gray-200 dark:border-gray-800 w-full"><nav class="flex gap-8 -mb-px"><a href="#" class="py-4 text-sm font-bold text-blue-600 border-b-2 border-blue-600">My Account</a><a href="#" class="py-4 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border-b-2 border-transparent transition-colors">Company</a><a href="#" class="py-4 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border-b-2 border-transparent transition-colors">Billing</a></nav></div>` },
+          { name: 'Pill Tabs', desc: 'Contained pill shape', code: `<nav class="flex gap-1 p-1.5 bg-gray-100 dark:bg-gray-900 rounded-xl w-fit border border-gray-200 dark:border-gray-800"><a href="#" class="px-5 py-2 text-sm font-bold text-white bg-blue-600 rounded-lg shadow-sm transition-all">Monthly</a><a href="#" class="px-5 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/50 dark:hover:bg-gray-800 rounded-lg transition-all">Annually</a></nav>` }
+        ]
+      },
+      {
+        id: 'carousels', name: '🎠 Carousels', components: [
+          { name: 'Auto-play Carousel', desc: 'CSS animation based sliding', code: `<div class="w-full max-w-md overflow-hidden relative rounded-2xl h-56 group shadow-lg border border-gray-100 dark:border-gray-800 bg-gray-900"><div class="flex transition-transform duration-500 ease-in-out w-[300%] h-full animate-[carousel_9s_infinite]"><div class="w-1/3 h-full bg-gradient-to-br from-blue-500 to-indigo-600 flex flex-col items-center justify-center text-white p-8 text-center"><div class="text-4xl mb-4">🚀</div><h3 class="font-bold text-2xl mb-2">Launch Fast</h3><p class="text-blue-100 text-sm opacity-90">Get your project off the ground instantly.</p></div><div class="w-1/3 h-full bg-gradient-to-br from-purple-500 to-pink-600 flex flex-col items-center justify-center text-white p-8 text-center"><div class="text-4xl mb-4">✨</div><h3 class="font-bold text-2xl mb-2">Beautiful UI</h3><p class="text-purple-100 text-sm opacity-90">Designed to look perfect out of the box.</p></div><div class="w-1/3 h-full bg-gradient-to-br from-cyan-500 to-teal-600 flex flex-col items-center justify-center text-white p-8 text-center"><div class="text-4xl mb-4">🔒</div><h3 class="font-bold text-2xl mb-2">Secure Core</h3><p class="text-cyan-100 text-sm opacity-90">Enterprise grade security by default.</p></div></div><div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2.5 z-10"><div class="w-2 h-2 rounded-full bg-white transition-all shadow-sm"></div><div class="w-2 h-2 rounded-full bg-white/40 transition-all shadow-sm"></div><div class="w-2 h-2 rounded-full bg-white/40 transition-all shadow-sm"></div></div></div>` }
+        ]
+      }
+    ];
+
+    // ===== APP STATE =====
+    const allComponents = {};
+    let totalComps = 0;
+    
+    // Flat map components and initialize ids
+    categories.forEach(cat => {
+      cat.components.forEach(comp => {
+        const id = cat.id + '-' + comp.name.replace(/\s+/g, '-').toLowerCase();
+        comp.id = id;
+        comp.categoryId = cat.id;
+        allComponents[id] = comp;
+        totalComps++;
+      });
+    });
+
+    // Component customizer state map: { id: { color: 'blue', radius: 'lg', variant: 'solid', bg: 'bg-white/5' } }
+    const componentState = {};
+
+    // ===== THEME =====
+    const isDark = () => document.documentElement.classList.contains('dark');
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+      document.getElementById('darkToggle').innerHTML = isDark() ? '☀️' : '🌙';
+    }
+
+    // ===== RENDER LOGIC =====
+    function renderSidebar(filter = '') {
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = categories.map(cat => {
+        const matchCat = cat.name.toLowerCase().includes(filter.toLowerCase());
+        const matchedComps = cat.components.filter(c => matchCat || c.name.toLowerCase().includes(filter.toLowerCase()) || (c.desc && c.desc.toLowerCase().includes(filter.toLowerCase())));
+        if(matchedComps.length === 0) return '';
+        
+        return `
+          <a href="#${cat.id}" class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer group border border-transparent hover:border-white/5">
+            <span>${cat.name}</span>
+            <span class="text-xs bg-gray-900 group-hover:bg-cyan-500/20 group-hover:text-cyan-400 py-0.5 px-2 rounded-full font-bold transition-colors">${matchedComps.length}</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderComponents(filter = '') {
+      const area = document.getElementById('componentArea');
+      const filteredCats = categories.map(cat => ({
+        ...cat,
+        components: cat.components.filter(c => !filter || c.name.toLowerCase().includes(filter.toLowerCase()) || cat.name.toLowerCase().includes(filter.toLowerCase()) || (c.desc && c.desc.toLowerCase().includes(filter.toLowerCase())))
+      })).filter(cat => cat.components.length > 0);
+
+      if(filteredCats.length === 0) {
+         area.innerHTML = `<div class="text-center py-32"><div class="text-6xl mb-4">🔍</div><h2 class="text-2xl font-bold text-white mb-2">No components found</h2><p class="text-gray-500">Try adjusting your search query.</p></div>`;
+         return;
+      }
+
+      area.innerHTML = filteredCats.map(cat => `
+        <section id="${cat.id}" class="scroll-mt-24">
+          <div class="mb-6 border-b border-white/5 pb-4">
+            <h2 class="text-2xl font-extrabold text-white tracking-tight">${cat.name}</h2>
+            <p class="text-sm text-gray-400 font-medium mt-1">${cat.components.length} component${cat.components.length !== 1 ? 's' : ''}</p>
+          </div>
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+            ${cat.components.map(comp => generateCardHTML(comp)).join('')}
+          </div>
+        </section>
+      `).join('');
+      
+      Prism.highlightAll();
+    }
+
+    function generateCardHTML(comp) {
+      const id = comp.id;
+      const state = componentState[id] || { color: 'blue', radius: 'lg', variant: 'solid', bg: 'bg-transparent' };
+      const code = getCustomizedCode(comp.code, state);
+      const isFavorite = getFavs().includes(id);
+
+      return `
+        <div class="card-lift glass-panel rounded-2xl overflow-hidden flex flex-col shadow-xl" id="card-${id}">
+          <!-- Header -->
+          <div class="px-5 py-3.5 flex items-center justify-between border-b border-white/5 bg-gray-900/80">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" class="multi-select-checkbox w-4 h-4 rounded border-white/20 bg-black/50 text-cyan-500 focus:ring-cyan-500/50 cursor-pointer" value="${id}" onchange="handleMultiSelect()">
+              <div>
+                <h3 class="font-bold text-gray-100">${comp.name}</h3>
+                ${comp.desc ? `<p class="text-[10px] text-gray-500 uppercase tracking-wide font-semibold">${comp.desc}</p>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="toggleFavorite('${id}')" id="fav-btn-${id}" class="text-xl w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/5 transition-all ${isFavorite ? 'text-yellow-500' : 'text-gray-600 hover:text-yellow-500'}" title="Toggle Favorite">
+                ${isFavorite ? '★' : '☆'}
+              </button>
+              <button onclick="openIframePreview('${id}')" class="text-gray-400 hover:text-cyan-400 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/5 transition-all" title="Isolated Preview">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Toolbar -->
+          <div class="px-5 py-2.5 flex items-center justify-between bg-gray-800/50 border-b border-white/5">
+            <div class="flex bg-black/40 rounded-lg p-1 shadow-inner border border-white/5">
+              <button onclick="switchView('${id}', 'preview')" id="btn-preview-${id}" class="px-4 py-1.5 rounded-md bg-gray-800 text-white font-semibold text-xs shadow-sm transition-all">Preview</button>
+              <button onclick="switchView('${id}', 'code')" id="btn-code-${id}" class="px-4 py-1.5 rounded-md text-gray-400 hover:text-white font-semibold text-xs transition-all">Code</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="togglePreviewBg('${id}')" class="text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center rounded-lg bg-black/20 hover:bg-black/40 border border-white/5 transition-all" title="Toggle Preview Background">🌓</button>
+              <button onclick="copyCode('${id}')" class="flex items-center gap-2 px-4 py-1.5 bg-cyan-600/10 hover:bg-cyan-600/20 text-cyan-400 border border-cyan-500/20 rounded-lg transition-all font-bold text-xs">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Content Area -->
+          <div class="relative flex-1 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wMykiLz48L3N2Zz4=')]">
+            
+            <!-- Preview -->
+            <div id="view-preview-${id}" class="p-8 flex items-center justify-center min-h-[240px] w-full transition-colors relative ${state.bg}">
+              <div id="preview-${id}" class="w-full flex justify-center">${code}</div>
+            </div>
+            
+            <!-- Code -->
+            <div id="view-code-${id}" class="hidden absolute inset-0 bg-gray-950/95 overflow-auto backdrop-blur-md">
+              <div class="skeleton absolute inset-0 z-10 hidden" id="skeleton-${id}"></div>
+              <pre class="m-0 p-6 text-sm font-mono leading-relaxed"><code id="code-content-${id}" class="language-markup">${escapeHtml(code)}</code></pre>
+            </div>
+          </div>
+
+          <!-- Customizer Footer -->
+          <div class="bg-gray-900/90 p-4 border-t border-white/5 flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex flex-wrap gap-5">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-gray-500"></div>
+                <select onchange="updateComponent('${id}', 'color', this.value)" class="bg-transparent text-xs font-semibold text-gray-300 outline-none cursor-pointer hover:text-white transition-colors appearance-none pr-4 bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-right">
+                  <option value="blue" class="bg-gray-900" ${state.color === 'blue' ? 'selected' : ''}>Blue</option>
+                  <option value="cyan" class="bg-gray-900" ${state.color === 'cyan' ? 'selected' : ''}>Cyan</option>
+                  <option value="purple" class="bg-gray-900" ${state.color === 'purple' ? 'selected' : ''}>Purple</option>
+                  <option value="green" class="bg-gray-900" ${state.color === 'green' ? 'selected' : ''}>Green</option>
+                  <option value="red" class="bg-gray-900" ${state.color === 'red' ? 'selected' : ''}>Red</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gray-500 text-xs uppercase tracking-wider font-bold">Radius:</span>
+                <select onchange="updateComponent('${id}', 'radius', this.value)" class="bg-transparent text-xs font-semibold text-gray-300 outline-none cursor-pointer hover:text-white transition-colors appearance-none pr-4 bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-right">
+                  <option value="none" class="bg-gray-900" ${state.radius === 'none' ? 'selected' : ''}>None</option>
+                  <option value="sm" class="bg-gray-900" ${state.radius === 'sm' ? 'selected' : ''}>Small</option>
+                  <option value="md" class="bg-gray-900" ${state.radius === 'md' ? 'selected' : ''}>Medium</option>
+                  <option value="lg" class="bg-gray-900" ${state.radius === 'lg' ? 'selected' : ''}>Large</option>
+                  <option value="full" class="bg-gray-900" ${state.radius === 'full' ? 'selected' : ''}>Full</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gray-500 text-xs uppercase tracking-wider font-bold">Variant:</span>
+                <select onchange="updateComponent('${id}', 'variant', this.value)" class="bg-transparent text-xs font-semibold text-gray-300 outline-none cursor-pointer hover:text-white transition-colors appearance-none pr-4 bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-right">
+                  <option value="solid" class="bg-gray-900" ${state.variant === 'solid' ? 'selected' : ''}>Solid</option>
+                  <option value="outline" class="bg-gray-900" ${state.variant === 'outline' ? 'selected' : ''}>Outline</option>
+                  <option value="ghost" class="bg-gray-900" ${state.variant === 'ghost' ? 'selected' : ''}>Ghost</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ===== CUSTOMIZER LOGIC =====
+    function updateComponent(id, key, value) {
+      if (!componentState[id]) componentState[id] = { color: 'blue', radius: 'lg', variant: 'solid', bg: 'bg-transparent' };
+      componentState[id][key] = value;
+      
+      const comp = allComponents[id];
+      const newCode = getCustomizedCode(comp.code, componentState[id]);
+      
+      // Update DOM
+      document.getElementById(`preview-${id}`).innerHTML = newCode;
+      
+      const codeBlock = document.getElementById(`code-content-${id}`);
+      codeBlock.textContent = newCode;
+      Prism.highlightElement(codeBlock);
+    }
+
+    function getCustomizedCode(originalCode, state) {
+      let code = originalCode;
+      
+      // Color replacing
+      if (state.color && state.color !== 'blue') {
+         code = code.replace(/blue-/g, `${state.color}-`);
+      }
+      
+      // Radius replacing
+      if (state.radius && state.radius !== 'lg') {
+         code = code.replace(/rounded-(none|sm|md|lg|xl|2xl|3xl|full)/g, (match, p1) => {
+             // Don't override circles/pills (full) unless explicitly requested
+             if (p1 === 'full' && state.radius !== 'full') return match; 
+             return state.radius === 'none' ? 'rounded-none' : `rounded-${state.radius}`;
+         });
+      }
+      
+      // Variant replacing (mainly targets solid background buttons/elements)
+      if (state.variant === 'outline') {
+         code = code.replace(/bg-([a-z]+)-600/g, 'border-2 border-$1-600 text-$1-600 bg-transparent shadow-none');
+         code = code.replace(/hover:bg-([a-z]+)-700/g, 'hover:bg-$1-50 dark:hover:bg-$1-900/20');
+         code = code.replace(/text-white/g, ''); // Remove explicit text-white
+      } else if (state.variant === 'ghost') {
+         code = code.replace(/bg-([a-z]+)-600/g, 'bg-transparent text-$1-600 hover:bg-$1-50 dark:hover:bg-$1-900/20 shadow-none');
+         code = code.replace(/hover:bg-([a-z]+)-700/g, '');
+         code = code.replace(/text-white/g, '');
+      }
+      
+      return code;
+    }
+
+    // ===== UI INTERACTIONS =====
+    function switchView(id, viewType) {
+      markViewed(id);
+      const btnPreview = document.getElementById(`btn-preview-${id}`);
+      const btnCode = document.getElementById(`btn-code-${id}`);
+      const viewPreview = document.getElementById(`view-preview-${id}`);
+      const viewCode = document.getElementById(`view-code-${id}`);
+      
+      if (viewType === 'code') {
+        btnPreview.className = 'px-4 py-1.5 rounded-md text-gray-400 hover:text-white font-semibold text-xs transition-all';
+        btnCode.className = 'px-4 py-1.5 rounded-md bg-gray-800 text-white font-semibold text-xs shadow-sm transition-all border border-gray-700';
+        viewPreview.classList.add('hidden');
+        viewCode.classList.remove('hidden');
+        
+        // Flash skeleton
+        const skel = document.getElementById(`skeleton-${id}`);
+        skel.classList.remove('hidden');
+        setTimeout(() => skel.classList.add('hidden'), 250);
+      } else {
+        btnCode.className = 'px-4 py-1.5 rounded-md text-gray-400 hover:text-white font-semibold text-xs transition-all';
+        btnPreview.className = 'px-4 py-1.5 rounded-md bg-gray-800 text-white font-semibold text-xs shadow-sm transition-all border border-gray-700';
+        viewCode.classList.add('hidden');
+        viewPreview.classList.remove('hidden');
+      }
+    }
+
+    const bgStates = ['bg-transparent', 'bg-white', 'bg-gray-950'];
+    function togglePreviewBg(id) {
+      if(!componentState[id]) componentState[id] = { bg: 'bg-transparent' };
+      let currentIdx = bgStates.indexOf(componentState[id].bg || 'bg-transparent');
+      currentIdx = (currentIdx + 1) % bgStates.length;
+      componentState[id].bg = bgStates[currentIdx];
+      
+      const view = document.getElementById(`view-preview-${id}`);
+      bgStates.forEach(cls => view.classList.remove(cls));
+      view.classList.add(bgStates[currentIdx]);
+    }
+
+    function escapeHtml(html) {
+      return html.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function copyCode(id) {
+      markViewed(id);
+      const pre = document.getElementById('code-content-' + id);
+      if(!pre) return;
+      const code = pre.textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector(`#card-${id} button:has(svg)`);
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = '✓ Copied!';
+        btn.classList.add('text-green-400', 'bg-green-400/10', 'border-green-400/20');
+        setTimeout(() => { 
+          btn.innerHTML = origHtml; 
+          btn.classList.remove('text-green-400', 'bg-green-400/10', 'border-green-400/20');
+        }, 2000);
+      });
+    }
+
+    function handleSearch(val) {
+      renderSidebar(val);
+      renderComponents(val);
+    }
+
+    // ===== FAVORITES & RECENT =====
+    function getFavs() { return JSON.parse(localStorage.getItem('tk_favs') || '[]'); }
+    function getRecent() { return JSON.parse(localStorage.getItem('tk_recent') || '[]'); }
+    
+    function toggleFavorite(id) {
+      let favs = getFavs();
+      if (favs.includes(id)) {
+        favs = favs.filter(x => x !== id);
+      } else {
+        favs.push(id);
+      }
+      localStorage.setItem('tk_favs', JSON.stringify(favs));
+      
+      const btn = document.getElementById(`fav-btn-${id}`);
+      if (btn) {
+        btn.innerHTML = favs.includes(id) ? '★' : '☆';
+        btn.className = `text-xl w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/5 transition-all ${favs.includes(id) ? 'text-yellow-500' : 'text-gray-600 hover:text-yellow-500'}`;
+      }
+      updateCounts();
+    }
+
+    function markViewed(id) {
+      let recent = getRecent();
+      recent = recent.filter(x => x !== id);
+      recent.unshift(id);
+      if (recent.length > 10) recent.pop();
+      localStorage.setItem('tk_recent', JSON.stringify(recent));
+    }
+
+    function showFavorites() {
+      const favs = getFavs();
+      const comps = favs.map(id => allComponents[id]).filter(Boolean);
+      renderVirtualCategory('⭐ Your Favorites', comps);
+    }
+
+    function showRecent() {
+      const recent = getRecent();
+      const comps = recent.map(id => allComponents[id]).filter(Boolean);
+      renderVirtualCategory('🕒 Recently Viewed', comps);
+    }
+
+    function renderVirtualCategory(title, comps) {
+      const area = document.getElementById('componentArea');
+      if (comps.length === 0) {
+        area.innerHTML = `<div class="text-center py-32"><div class="text-6xl mb-4">👻</div><h2 class="text-2xl font-bold text-white mb-2">Nothing here yet</h2><p class="text-gray-500">Go explore and interact with some components!</p></div>`;
+        return;
+      }
+      area.innerHTML = `
+        <section class="animate-[fadeIn_0.3s_ease]">
+          <div class="mb-6 border-b border-white/5 pb-4">
+            <h2 class="text-3xl font-black text-white tracking-tight">${title}</h2>
+            <p class="text-sm text-gray-400 font-medium mt-1">${comps.length} component${comps.length !== 1 ? 's' : ''}</p>
+          </div>
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+            ${comps.map(comp => generateCardHTML(comp)).join('')}
+          </div>
+        </section>
+      `;
+      Prism.highlightAll();
+    }
+
+    function updateCounts() {
+      document.getElementById('compCountBadge').textContent = `${totalComps} Components`;
+      document.getElementById('favCountSidebar').textContent = getFavs().length;
+    }
+
+    // ===== MULTI-COPY =====
+    function handleMultiSelect() {
+      const checkboxes = document.querySelectorAll('.multi-select-checkbox:checked');
+      const count = checkboxes.length;
+      const bar = document.getElementById('multiCopyBar');
+      if (count > 0) {
+        document.getElementById('multiCopyCount').textContent = `${count} component${count !== 1 ? 's' : ''} selected`;
+        bar.classList.remove('translate-y-32');
+      } else {
+        bar.classList.add('translate-y-32');
+      }
+    }
+
+    function copySelected() {
+      const checkboxes = document.querySelectorAll('.multi-select-checkbox:checked');
+      let combined = '';
+      checkboxes.forEach(cb => {
+        const id = cb.value;
+        const comp = allComponents[id];
+        const state = componentState[id] || {};
+        combined += `<!-- ${comp.name} -->\n${getCustomizedCode(comp.code, state)}\n\n`;
+      });
+      navigator.clipboard.writeText(combined).then(() => {
+        const btn = document.querySelector('#multiCopyBar button');
+        btn.textContent = '✓ Copied Successfully!';
+        setTimeout(() => {
+          btn.textContent = 'Copy All Code';
+          checkboxes.forEach(cb => cb.checked = false);
+          handleMultiSelect();
+        }, 2000);
+      });
+    }
+
+    // ===== IFRAME PREVIEW =====
+    function openIframePreview(id) {
+      markViewed(id);
+      const comp = allComponents[id];
+      const state = componentState[id] || {};
+      const code = getCustomizedCode(comp.code, state);
+      
+      const html = `<!DOCTYPE html>
+<html class="${isDark() ? 'dark' : ''}">
+<head>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { keyframes: { carousel: { '0%, 25%': { transform: 'translateX(0)' }, '33%, 58%': { transform: 'translateX(-33.333%)' }, '66%, 91%': { transform: 'translateX(-66.666%)' }, '100%': { transform: 'translateX(0)' } } } } } }
+  <\/script>
+</head>
+<body class="bg-white dark:bg-gray-950 flex flex-col items-center justify-center min-h-screen p-8 transition-colors">
+  ${code}
+</body>
+</html>`;
+      
+      document.getElementById('iframeModal').classList.remove('hidden');
+      document.getElementById('previewIframe').srcdoc = html;
+    }
+
+    function closeIframePreview() {
+      document.getElementById('iframeModal').classList.add('hidden');
+      document.getElementById('previewIframe').srcdoc = '';
+    }
+
+    // ===== EXPORT =====
+    function exportFavorites() {
+      const favs = getFavs();
+      if (favs.length === 0) return alert('No favorites to export! Star some components first.');
+      
+      let combined = `<!DOCTYPE html>
+<html class="dark">
+<head>
+  <title>TailwindKit Pro - Favorites</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-12 space-y-16">
+  <h1 class="text-3xl font-bold border-b border-gray-800 pb-4 mb-8">My Exported Components</h1>
+`;
+      
+      favs.forEach(id => {
+        const comp = allComponents[id];
+        if(comp) {
+           const state = componentState[id] || {};
+           combined += `  <section>\n    <h2 class="text-xl font-semibold mb-6 text-gray-400">${comp.name}</h2>\n    <div class="flex justify-center">\n      ${getCustomizedCode(comp.code, state)}\n    </div>\n  </section>\n`;
+        }
+      });
+      combined += '</body>\n</html>';
+      
+      const blob = new Blob([combined], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tailwindkit_favorites.html';
+      a.click();
+    }
+
+    // ===== KEYBOARD SHORTCUTS =====
+    document.addEventListener('keydown', (e) => {
+      // Focus search
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+      // Escape
+      if (e.key === 'Escape') {
+        document.getElementById('searchInput').value = '';
+        handleSearch('');
+        document.getElementById('searchInput').blur();
+        closeIframePreview();
+      }
+    });
+
+    // ===== INIT =====
+    renderSidebar();
+    renderComponents();
+    updateCounts();
+
+  </script>
+</body>
+</html>
